@@ -65,7 +65,7 @@ export function Accesso({ imp }: { /** true in Impostazioni: solo lì si cambia 
     <label className="f">Email<input className="inp" type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} /></label>{avviso}
     <div className="row"><button type="submit" className="btn w" disabled={att}>{att ? 'Un attimo…' : 'Manda il link'}</button><button type="button" className="btn ghost" onClick={() => { setPerso(false); setErr(''); }}>Indietro</button></div></form>;
   return <form className="stack" style={{ gap: 10 }} onSubmit={e => { e.preventDefault(); setOk(''); if (!crea) vai(false); }}>
-    <p className="mut" style={{ margin: 0 }}>Entra con la stessa email su PC e telefono. I dati, compresi quelli del Tracker, partono da qui già cifrati: online non li può leggere nessuno, nemmeno chi gestisce il sito. Per questo la password non si può recuperare al posto tuo: tienila da parte.</p>
+    <p className="mut" style={{ margin: 0 }}>Entra con la stessa email su PC e telefono. I tuoi dati sono al sicuro e cifrati. Tieni da parte la password: se la perdi, i dati online potrebbero non aprirsi più.</p>
     <label className="f">Email<input className="inp" type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} /></label>
     <label className="f">Password<input className="inp" type="password" autoComplete="current-password" value={pw} onChange={e => setPw(e.target.value)} /></label>
     <button type="button" className="btn ghost sm" style={{ alignSelf: 'flex-start' }} onClick={() => { setPerso(true); setErr(''); setOk(''); }}>Password dimenticata?</button>

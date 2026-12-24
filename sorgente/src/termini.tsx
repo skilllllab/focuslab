@@ -44,7 +44,8 @@ export const Legale = ({ doc, onClose }: { doc: Doc; onClose: () => void }) => <
 /** i due testi, da aprire dove servono */
 export function Link() { const [d, setD] = useState<Doc | null>(null); return <><span className="row wrap" style={{ gap: 8 }}><button type="button" className="btn sm" onClick={() => setD('condizioni')}>Condizioni d'uso</button><button type="button" className="btn sm" onClick={() => setD('privacy')}>Privacy</button></span>{d && <Legale doc={d} onClose={() => setD(null)} />}</>; }
 export const Spunta = ({ v, set, children }: { v: boolean; set: (v: boolean) => void; children: React.ReactNode }) => <label className="row" style={{ gap: 10, alignItems: 'flex-start', flexWrap: 'nowrap' }}><input type="checkbox" checked={v} onChange={e => set(e.target.checked)} style={{ marginTop: 3, flex: 'none' }} /><span>{children}</span></label>;
-export const SALUTE = 'Acconsento a conservare online, cifrati, i dati che inserisco, compresi quelli sulla salute.', LETTI = 'Ho almeno 14 anni, accetto le condizioni d\'uso e ho letto l\'informativa sulla privacy.';
+/** il consenso ai dati online: dice perché è sicuro e che si torna indietro, ma il sì sulla salute resta esplicito (GDPR art. 9) */
+export const SALUTE = <><b>I tuoi dati sono al sicuro e cifrati: nessuno, a parte te, può leggerli</b> (puoi cancellarli quando vuoi).<br />Acconsento a salvarli online, compresi quelli sulla salute.</>, LETTI = 'Ho almeno 14 anni, accetto le condizioni d\'uso e ho letto l\'informativa sulla privacy.';
 export const accetta = () => { upd('settings', s => ({ ...s, cond: { v: VERS, d: today() } })); };
 export const daAccettare = () => !inArtifact() && sync.sito && F.settings.cond?.v !== VERS;
 /** per chi usava già l'app, o quando i testi cambiano */
