@@ -690,7 +690,7 @@ Impostazioni → «Supporto». «Scrivi un'email» apre un messaggio per skillll
 
 ### Il codice
 
-FocusLab è software libero, con licenza GNU AGPL 3. Puoi leggerlo, usarlo e modificarlo. Se pubblichi una tua versione, anche solo come sito, devi lasciare il nome dell'autore, usare la stessa licenza e rendere pubblico il codice.
+Usare FocusLab è gratis. Il codice si può leggere, ma per copiarlo, modificarlo o ripubblicarlo serve un permesso scritto dell'autore: scrivi a skilllllab@gmail.com.
 
 ### Cosa non c'è
 

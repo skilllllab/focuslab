@@ -166,7 +166,7 @@ function SettingsPage() {
       {site && <div className="card stack" style={{ gap: 12 }}><Tit ic={BookMarked} c="note">Condizioni e privacy</Tit><Link />{st.cond && <p className="dim" style={{ margin: 0 }}>Accettate il {dayLabel(st.cond.d, { day: 'numeric', month: 'long', year: 'numeric' })}.</p>}</div>}
       <div className="card stack" style={{ gap: 12 }}><Tit ic={Mail} c="attivita">Supporto</Tit><p className="mut" style={{ margin: 0 }}>Per domande, problemi o richieste sui tuoi dati scrivi a <b style={{ overflowWrap: 'anywhere', userSelect: 'text' }}>{TITOLARE.email}</b>.</p>
         <div className="row wrap"><a className="btn" style={{ textDecoration: 'none' }} href={'mailto:' + TITOLARE.email + '?subject=FocusLab'}><Mail size={16} />Scrivi un'email</a><a className="btn" style={{ textDecoration: 'none' }} href={SITO.url} target="_blank" rel="noopener"><Globe size={16} />{SITO.nome}</a></div>
-        <p className="dim" style={{ margin: 0 }}>FocusLab © 2026 {TITOLARE.nome}. Software libero, licenza GNU AGPL 3, senza garanzia. <a href={CODICE} target="_blank" rel="noopener">Codice sorgente e licenza</a></p></div>
+        <p className="dim" style={{ margin: 0 }}>FocusLab © 2026 {TITOLARE.nome}. Gratis da usare, tutti i diritti riservati. <a href={CODICE} target="_blank" rel="noopener">Leggi la licenza</a></p></div>
       <div className="card stack" style={{ gap: 12 }}><Tit ic={AppWindow} c="idee">Icona dell'app</Tit>
         <div className="row" style={{ flexWrap: 'nowrap', gap: 12, alignItems: 'flex-start' }}>
           {ico && <img src={ico} width={52} height={52} alt="Icona di FocusLab" style={{ borderRadius: 12, border: 'var(--bw) solid var(--line)', flex: 'none' }} />}

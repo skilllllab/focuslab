@@ -13,7 +13,7 @@ Senza account i dati restano nel browser. Con l'account si sincronizzano già ci
 
 Copyright © 2026 Antonio Muscarà
 
-FocusLab è software libero: puoi usarlo, modificarlo e ridistribuirlo secondo la GNU Affero General Public License, versione 3 ([LICENSE](LICENSE)). È distribuito senza alcuna garanzia. Se pubblichi una versione modificata, anche solo come sito, devi conservare l'avviso di copyright, usare la stessa licenza e offrire il codice a chi la usa.
+Usare FocusLab è gratis. Per copiare, modificare o ripubblicare il codice serve un permesso scritto: skilllllab@gmail.com. Le regole complete sono in [LICENSE](LICENSE). Le versioni pubblicate prima del 25 dicembre 2026 restano con la licenza che avevano (GNU AGPL 3).
 
 ## Lavoro di altri
 

@@ -8,11 +8,11 @@ export const TITOLARE = { nome: 'Antonio Muscarà', email: 'skilllllab@gmail.com
 export const CODICE = 'https://github.com/skilllllab/focuslab';
 export const SITO = { nome: 'SkillllLab.com', url: 'https://skilllllab.com' };
 /** cambiala quando cambia la sostanza dei testi: l'app li ripropone a tutti */
-export const VERS = '2026-12-24';
+export const VERS = '2026-12-25';
 const chi = TITOLARE.nome || '[nome di chi gestisce il sito, da completare]', mail = TITOLARE.email || '[email, da completare]', reg = TITOLARE.regione ? ` Il database sta in: ${TITOLARE.regione}.` : '';
 type Capo = [string, string[]];
 export const CONDIZIONI: Capo[] = [
-  ['1. Di cosa si tratta', [`FocusLab è un'app gratuita per organizzare il lavoro e tenere un diario personale. La gestisce ${chi}, contatto: ${mail}. Queste condizioni sono il contratto tra te e il gestore. Le accetti quando crei un account; se la usi senza, valgono comunque i punti 3, 7 e 8.`, `Il programma è software libero, con licenza GNU AGPL versione 3. Il codice è su ${CODICE.slice(8)}. La licenza riguarda il codice; queste condizioni riguardano il servizio.`]],
+  ['1. Di cosa si tratta', [`FocusLab è un'app gratuita per organizzare il lavoro e tenere un diario personale. La gestisce ${chi}, contatto: ${mail}. Queste condizioni sono il contratto tra te e il gestore. Le accetti quando crei un account; se la usi senza, valgono comunque i punti 3, 7 e 8.`, `Usare l'app è gratis. Il codice, la grafica e i testi sono di ${chi}: per copiarli, modificarli o ripubblicarli serve un permesso scritto, da chiedere a ${mail}. La licenza completa è su ${CODICE.slice(8)}.`]],
   ['2. Chi può usarla', ['Devi avere almeno 14 anni. Se ne hai meno, serve il consenso di chi esercita la responsabilità genitoriale. Se sei minorenne, leggi queste condizioni con un genitore.']],
   ['3. Non è un servizio medico', ['FocusLab non è un dispositivo medico. Non fa diagnosi e non sostituisce medici, psicologi o farmacisti. Voti, grafici, promemoria e consigli servono solo a tenere traccia di quello che scrivi.', 'Non cambiare, iniziare o sospendere una cura per qualcosa che leggi qui. Non affidarti solo all\'app per ricordarti un farmaco: gli avvisi possono non arrivare.', 'In caso di emergenza chiama il 112.']],
   ['4. Account e password', ['L\'account è facoltativo. Se lo crei, usa un\'email tua e tieni segreta la password.', 'I dati online sono cifrati con una chiave che dipende dalla tua password e che il gestore non ha. Se perdi la password e tutti i dispositivi su cui usavi l\'account, i dati online non si possono recuperare, nemmeno dal gestore.']],
