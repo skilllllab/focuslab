@@ -9,9 +9,10 @@ const DOW = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'vener
 const eAnno = (k: string) => k.length === 4;
 const estremi = (k: string): [string, string] => eAnno(k) ? [k + '-01-01', k + '-12-31'] : [k + '-01', ymd(new Date(+k.slice(0, 4), +k.slice(5), 0))];
 export const nomePer = (k: string) => eAnno(k) ? k : cap(parse(k + '-01').toLocaleDateString('it-IT', { month: 'long', year: 'numeric' }));
-/** come si chiama la nota da salvare, e il suo titolo: «monthly:2026-12», «Monthly Review di dicembre 2026» */
+/** come si chiama la nota da salvare, e il titolo che si legge nell'app: «monthly:2026-12», «Resoconto di dicembre 2026».
+ *  I nomi dei file e delle cartelle in Obsidian restano quelli di sempre (`SUB` in lib.ts). */
 export const tipoDi = (k: string) => (eAnno(k) ? 'yearly:' : 'monthly:') + k;
-export const titoloDi = (k: string) => eAnno(k) ? 'Yearly Review del ' + k : 'Monthly Review di ' + nomePer(k).toLowerCase();
+export const titoloDi = (k: string) => eAnno(k) ? 'Resoconto del ' + k : 'Resoconto di ' + nomePer(k).toLowerCase();
 /** il periodo spostato di `n` mesi o anni */
 export const sposta = (k: string, n: number) => eAnno(k) ? String(+k + n) : ymd(new Date(+k.slice(0, 4), +k.slice(5) - 1 + n, 1)).slice(0, 7);
 

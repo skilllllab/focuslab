@@ -20,9 +20,9 @@ Le parole tra «virgolette» sono quelle che leggi sui pulsanti.
 13. Costruisci tracker
 14. Mindfulness
 15. Progressi
-16. Analisi e review
+16. Analisi e resoconti
 17. Traguardi, stelle e livelli
-18. Focus Score
+18. Punteggio focus
 19. Salva: Obsidian, documento, foglio
 20. Impostazioni
 21. Avvisi e notifiche
@@ -62,9 +62,9 @@ Al primo avvio ci sono tre passaggi:
 2. **Il tuo ritmo**: quante ore di concentrazione al giorno, da mezz'ora a 8, e il timer preferito.
 3. **Da dove parti?** Un progetto e qualche abitudine, separate da virgola. È facoltativo.
 
-Poi parte il tutorial, 10 pagine che puoi saltare. Lo ritrovi in Impostazioni → «Apri la guida».
+Poi parte un tutorial di tre pagine, che puoi saltare. Quello completo è in Impostazioni → «Apri la guida».
 
-Per cominciare bastano due mosse: scrivi un'attività nella Dashboard e premi ▶ accanto.
+Per cominciare basta una mossa: in cima alla Dashboard scrivi cosa vuoi fare adesso e premi «Inizia».
 
 ## 3. Com'è fatta la schermata
 
@@ -87,13 +87,13 @@ Sul telefono il menu è in basso, con al massimo quattro voci; il resto è sotto
 
 - **Nuovo**: crea un'attività, una nota o un'idea da qualunque pagina.
 - **Nuvola**: dice se i dati sono salvati e apre l'accesso.
-- **Campanella**: gli avvisi in attesa. Il piccolo interruttore accanto accende o spegne il suono delle notifiche.
+- **Campanella**: gli avvisi in attesa. Il piccolo interruttore accanto accende o spegne il suono delle notifiche; sul telefono è dentro la campanella.
 - **Lente**: cerca in attività, note, distrazioni, progetti, obiettivi, idee, abitudini e blocchi del Planner.
-- **Sole o luna**: modalità chiara o scura.
+- **Sole o luna**: modalità chiara o scura. Sul telefono la scelta è dentro la tavolozza.
 - **Tavolozza**: cambia tema. Ce ne sono tre, ognuno sia chiaro sia scuro: Corallo, Oceano e Bosco.
 - **Tastiera**: l'elenco delle scorciatoie.
 - **Suoni**: i suoni di sottofondo.
-- **Il tuo cerchio**: livello, stelle, Focus Score di oggi e foto del profilo. Sul sito, qui trovi anche «Entra» o «Esci» dall'account.
+- **Il tuo cerchio**: livello, stelle, punteggio di oggi e foto del profilo. Sul sito, qui trovi anche «Entra» o «Esci» dall'account.
 
 **Le finestre.** Quando crei o cambi qualcosa vedi prima le informazioni di base. Il resto è sotto «Altre impostazioni»: la riga dice cosa c'è dentro, o cosa hai già compilato. Puoi lasciare tutto com'è.
 
@@ -103,10 +103,12 @@ Se il timer va e sei in un'altra pagina, in alto vedi il tempo: toccalo per torn
 
 ## 4. Dashboard
 
+**Cosa faccio adesso?** Lo dice la striscia «Adesso», in cima al timer, con un tasto solo: «Inizia». Sceglie in quest'ordine: l'attività che il Planner prevede a quest'ora, le tre cose scelte la sera prima, le attività di oggi dalla più importante. «Un'altra» passa alla successiva. Se non hai niente in lista, scrivi lì cosa vuoi fare: l'attività si crea e il timer parte. La striscia sparisce quando il timer è già collegato a qualcosa.
+
 | Riquadro | Cosa fa |
 |---|---|
-| Timer | Il timer con tutte le modalità. Sotto: focus di oggi, attività fatte, serie di giorni, focus del mese |
-| Focus Score | Il punteggio di oggi, quanto cambia da ieri e le ore della settimana |
+| Timer | Il timer con tutte le modalità e il tasto grande «Avvia». Sotto: quanto manca all'obiettivo di focus di oggi, i sette giorni della settimana (spuntati quelli in cui hai fatto qualcosa), serie, attività fatte e focus del mese. Quando raggiungi l'obiettivo, l'app festeggia |
+| Punteggio focus | Il punteggio di oggi, quanto cambia da ieri e le ore della settimana |
 | Prossimo traguardo | Quello a cui sei più vicino e quanto manca |
 | Prossimo | I prossimi tre blocchi del Planner, anche dei giorni dopo |
 | Abitudini | Fino a cinque abitudini di oggi, da spuntare o avviare col timer |
@@ -127,10 +129,10 @@ In «Di oggi» entra un'attività se l'hai segnata per oggi, se è in scadenza o
 
 | Modalità | Lavoro | Pausa |
 |---|---|---|
-| Sprint | 15 min | 5 min |
+| Breve | 15 min | 5 min |
 | Pomodoro | 25 min | 5 min |
-| Deep Focus | 50 min | 10 min |
-| Long Focus | 90 min | 15 min |
+| Profondo | 50 min | 10 min |
+| Lungo | 90 min | 15 min |
 | Personalizzato | scegli tu | da sola, o scegli tu |
 | Cronometro | senza limite | nessuna automatica |
 
@@ -162,11 +164,11 @@ Se avvii un'altra cosa mentre il timer va, l'app chiede conferma e salva prima i
 
 - **Finestrella**: un timer piccolo sopra le altre finestre. Serve Chrome o Edge.
 - **Solo timer**: il timer riempie la finestra.
-- **Focus Shield**: schermo intero e senza avvisi. Ti ricorda i siti da evitare e ha un campo per parcheggiare le distrazioni.
+- **Senza distrazioni**: schermo intero e senza avvisi. Ti ricorda i siti da evitare e ha un campo per parcheggiare le distrazioni.
 
 ### Quando finisce
 
-Suona l'avviso e l'app ti chiede com'è andata la concentrazione, da 1 (molto distratto) a 5 (totalmente concentrato). Il voto entra nel Focus Score; puoi saltarlo.
+Suona l'avviso e l'app ti chiede com'è andata la concentrazione, da 1 (molto distratto) a 5 (totalmente concentrato). Il voto entra nel punteggio focus; puoi saltarlo.
 Poi la pausa parte da sola. La sessione dopo, invece, parte da sola solo se lo accendi nelle impostazioni.
 
 **Se chiudi l'app col timer acceso**, alla riapertura il timer continua se la sessione non è ancora finita. Se è già finita, l'app non salva niente da sola: ti mostra il tempo e scegli tu se tenerlo o scartarlo. Per il Cronometro il limite è 4 ore.
@@ -289,19 +291,19 @@ Un progetto raccoglie attività e ore. Ha emoji, nome, descrizione, obiettivo in
 - La **percentuale** viene dalle attività completate.
 - Se superi il massimo, o resti indietro sul minimo, arriva un avviso.
 
-Un progetto finito si può archiviare e riattivare. Se lo elimini, attività e sessioni restano.
+Un progetto finito si può archiviare e riattivare. Per eliminarlo tocca il cestino sulla sua scheda: l'app chiede conferma, e attività e sessioni restano.
 
 ## 10. Obiettivi
 
 | Tipo | Come avanza |
 |---|---|
-| Ore cronometrate | Da solo, col tempo fatto sulle cose collegate: attività, abitudini, progetti o tutto il focus. Conta dal giorno che scegli tu |
-| Attività collegate completate | Da solo, ogni volta che ne finisci una |
-| Contatore che aggiorno io | A mano, con l'unità che vuoi: libri, chilometri… |
+| In ore | Da solo, col tempo fatto sulle cose collegate: attività, abitudini, progetti o tutto il focus. Conta dal giorno che scegli tu |
+| In attività finite | Da solo, ogni volta che ne finisci una |
+| A mano | A mano, con l'unità che vuoi: libri, chilometri… |
 
-Con una scadenza, l'app ti dice quanto serve al giorno per arrivarci.
+Con una scadenza, l'app ti dice quanto serve al giorno per arrivarci. La matita sulla scheda lo modifica, il cestino lo elimina dopo una conferma.
 
-**Un obiettivo a ore resta fermo?** Controlla che sia collegato a qualcosa: senza collegamento non può sapere quali ore contare.
+**Un obiettivo a ore resta fermo?** Controlla che sia collegato a qualcosa: senza collegamento non può sapere quali ore contare. Per questo uno nuovo si salva solo se scegli cosa lo fa avanzare.
 
 ## 11. Idee e Note
 
@@ -417,7 +419,7 @@ Segui la sfera: il tempo resta nascosto. Puoi mettere in pausa (anche con Spazio
 
 Confronta gli ultimi 7, 30 o 90 giorni con quelli subito prima.
 
-- **I numeri**: ore, media, giorni lavorati, serie, sessioni, pause, attività, voto, Focus Score.
+- **I numeri**: ore, media, giorni lavorati, serie, sessioni, pause, attività, voto, punteggio focus.
 - **Da dove partire**: il consiglio più importante adesso, con il pulsante per agire.
 - **Va bene** e **Da migliorare**: divisi in abitudini, attività e progetti, Tracker, organizzazione.
 - **I grafici**: ore al giorno, giorni e ore in cui lavori, ultime 12 settimane, progetti, timer usati, abitudini.
@@ -425,13 +427,13 @@ Confronta gli ultimi 7, 30 o 90 giorni con quelli subito prima.
 
 Un consiglio compare solo se ci sono abbastanza dati per dirlo.
 
-## 16. Analisi e review
+## 16. Analisi e resoconti
 
 ### Statistiche
 
 Scegli oggi, settimana, mese o un periodo qualsiasi. Trovi:
 
-- ore, sessioni, attività, Focus Score e giorni con obiettivo raggiunto;
+- ore, sessioni, attività, punteggio focus e giorni con obiettivo raggiunto;
 - **Cosa noto**: osservazioni automatiche;
 - **Quanto e quando lavori**: ore per giorno, progetto, settimana e mese;
 - **Pause e Mindfulness**;
@@ -442,17 +444,17 @@ Scegli oggi, settimana, mese o un periodo qualsiasi. Trovi:
 
 Due cose che vanno insieme non sono per forza causa ed effetto.
 
-### Weekly, Monthly e Yearly Review
+### I resoconti: settimana, mese e anno
 
-Riassumono la settimana, il mese o l'anno. La Weekly ha anche la tua riflessione: cosa ha funzionato, cosa no, una cosa per la prossima settimana.
+Riassumono la settimana, il mese o l'anno. Quello della settimana ha anche la tua riflessione: cosa ha funzionato, cosa no, una cosa per la prossima settimana.
 
-| Review | Quando l'app te la ricorda |
+| Resoconto | Quando l'app te la ricorda |
 |---|---|
-| Weekly | Da domenica alle 18 fino a martedì |
-| Monthly | Dall'ultimo giorno del mese alle 18 fino al 7 |
-| Yearly | Dal 31 dicembre alle 18 fino a fine gennaio |
+| Settimana | Da domenica alle 18 fino a martedì |
+| Mese | Dall'ultimo giorno del mese alle 18 fino al 7 |
+| Anno | Dal 31 dicembre alle 18 fino a fine gennaio |
 
-Il promemoria sparisce quando la salvi. **Salvarla non cancella niente**: puoi riaprire quella di qualunque periodo passato.
+Il promemoria sparisce quando lo salvi. **Salvarlo non cancella niente**: puoi riaprire quello di qualunque periodo passato.
 
 ## 17. Traguardi, stelle e livelli
 
@@ -482,7 +484,7 @@ Si completano da soli mentre lavori, e ogni volta danno stelle.
 
 Le stelle le calcola l'app in base alla difficoltà.
 
-## 18. Focus Score
+## 18. Punteggio focus
 
 Un voto da 0 a 100 su come hai lavorato, non solo su quanto.
 
@@ -506,7 +508,7 @@ I dati nell'app si salvano da soli. «Salva», nel menu, serve a portarli **fuor
 | Documento di testo | Un file .docx, per Word o LibreOffice |
 | Foglio di calcolo | Un file .xlsx con i dati a tabella. Scegli il periodo e quali pagine metterci |
 
-Puoi salvare la giornata di focus, il Tracker del giorno e le tre review.
+Puoi salvare la giornata di focus, il Tracker del giorno e i tre resoconti.
 
 ### Obsidian
 
@@ -515,7 +517,7 @@ Puoi salvare la giornata di focus, il Tracker del giorno e le tre review.
 | App installata da Claude, con accesso ai file | «Scrivi la nota» la crea nella cartella giusta. Può anche aggiornarla da sola |
 | Browser o sito | «Copia testo» e la incolli tu, oppure «Apri in Obsidian» |
 
-Ogni tipo di nota ha la sua cartella: Focus, Tracker, Weekly Review, Monthly Review, Yearly Review, Note.
+Ogni tipo di nota ha la sua cartella: Focus, Tracker, Weekly Review (settimana), Monthly Review (mese), Yearly Review (anno), Note.
 Quello che scrivi tu sotto «## Le mie aggiunte» resta anche quando l'app installata riscrive la nota. «Apri in Obsidian» invece sostituisce tutta la nota, aggiunte comprese.
 
 ## 20. Impostazioni
@@ -533,8 +535,8 @@ Ogni modifica si salva da sola.
 | Tema | I colori dell'app: Corallo, Oceano o Bosco | Corallo |
 | Spiegazioni sul menu a sinistra | Dicono a cosa serve una voce, fermandoti sopra col mouse | Acceso |
 | Nome | Quello del saluto in alto | Quello del primo avvio |
-| Obiettivo di focus al giorno | In minuti, almeno 10. Conta per Focus Score e statistiche | 120 |
-| Siti e fonti di distrazione | Uno per riga. Il Focus Shield te li ricorda, **non li blocca** | Vuoto |
+| Obiettivo di focus al giorno | In minuti, almeno 10. Conta per punteggio focus e statistiche | 120 |
+| Siti e fonti di distrazione | Uno per riga. «Senza distrazioni» te li ricorda, **non li blocca** | Vuoto |
 
 ### Timer
 
@@ -549,7 +551,7 @@ Ogni modifica si salva da sola.
 | Voce | Cosa fa | All'inizio |
 |---|---|---|
 | Cartella del vault | Dove l'app installata scrive le note | Già compilata |
-| Aggiorna da sola "data - Focus" e la Weekly Review | Riscrive le note pochi secondi dopo ogni modifica | Acceso |
+| Aggiorna da sola "data - Focus" e il resoconto della settimana | Riscrive le note pochi secondi dopo ogni modifica | Acceso |
 | Aggiorna da sola la nota del Tracker | Lo stesso per il Tracker | Spento |
 | Salva adesso | Apre la finestra «Salva» | |
 
@@ -560,7 +562,7 @@ L'aggiornamento automatico funziona **solo nell'app installata** con il permesso
 | Voce | Cosa fa | All'inizio |
 |---|---|---|
 | Suono quando finisce una sessione o una pausa | L'avviso del timer | Acceso |
-| Suono delle notifiche | Planner, Tracker e Weekly Review. Spento, arrivano lo stesso ma in silenzio | Come quello sopra |
+| Suono delle notifiche | Planner, Tracker e resoconti. Spento, arrivano lo stesso ma in silenzio | Come quello sopra |
 | Suoneria | Campanella, Carillon, Arpa, Marimba o Cristallo. Toccala per sentirla | Campanella |
 | Suono di vittoria per traguardi e obiettivi | Con «Ascolta» lo provi | Acceso |
 | Avvisi dei blocchi del Planner | Quando avvisarti, anche più volte. È la stessa scelta di «Avvisi» nel Planner | All'inizio |
@@ -608,7 +610,7 @@ Mostra l'icona e come installare l'app.
 | Blocco del Planner | All'inizio, prima o tutte e due, come hai scelto |
 | Compila il Tracker | All'ora scelta, se non hai scritto niente |
 | Chiudi la giornata | Dalle 18, finché non la chiudi |
-| Weekly, Monthly e Yearly Review | Nei giorni del punto 16 |
+| Resoconti di settimana, mese e anno | Nei giorni del punto 16 |
 | Progetto fuori dai limiti | Se superi il massimo o resti indietro sul minimo |
 | Traguardo, obiettivo o livello | Appena lo raggiungi |
 | Backup | Ogni due settimane. «Più tardi» lo rimanda di tre giorni |
@@ -697,11 +699,12 @@ Nessuna pubblicità, nessuna statistica su come usi l'app, nessun programma che 
 ### Cosa passa da internet
 
 - **La pagina**: arriva da GitHub, il servizio che ospita il sito.
-- **Il carattere delle scritte**: arriva da Google Fonts.
 - **L'account**, se lo crei: a Supabase vanno l'email, un codice ricavato dalla password e i dati già cifrati. Un account nato prima della cifratura manda la password una volta sola, poi la sostituisce.
 - **Google Calendar**, solo se premi quel pulsante: riceve titolo, orario e descrizione dell'evento.
 
-Come per ogni sito, GitHub e Google vedono l'indirizzo internet da cui ti colleghi. Quello che scrivi nell'app no.
+Il carattere delle scritte è quello del tuo dispositivo: non si scarica da nessuna parte.
+
+Come per ogni sito, GitHub vede l'indirizzo internet da cui ti colleghi. Quello che scrivi nell'app no.
 
 ### Come controllare da soli
 
@@ -710,7 +713,7 @@ Serve un computer con Chrome o Edge.
 1. Apri il sito senza fare l'accesso.
 2. Premi F12 e scegli la scheda «Rete» («Network»).
 3. Usa l'app: scrivi un'attività, compila il Tracker, avvia il timer.
-4. Guarda l'elenco: possono comparire la pagina, le icone e il carattere, ma nessun invio di quello che hai scritto.
+4. Guarda l'elenco: possono comparire la pagina e le icone, ma nessun invio di quello che hai scritto.
 
 Una persona esperta può anche leggere il codice, su `github.com/musca97/focuslab`, cartella `sorgente`.
 
@@ -746,7 +749,7 @@ Funzionano quando non stai scrivendo in un campo.
 | Spazio | Avvia o mette in pausa il timer |
 | N | Nuova nota |
 | / | Cerca in tutta l'app |
-| F | Focus Shield |
+| F | Senza distrazioni |
 | S | Solo timer (S o Esc per uscire) |
 | T | Apre o chiude la finestrella |
 | D | Dashboard |
@@ -778,11 +781,11 @@ Funzionano quando non stai scrivendo in un campo.
 
 **Chi ha fatto l'app vede quello che scrivo?** Senza account no. Con l'account nemmeno: i dati online sono cifrati. Puoi controllarlo con «Verifica tu stesso», punto 23.
 
-**Posso rivedere una settimana vecchia?** Sì: Analisi → Weekly Review e torna indietro con le frecce.
+**Posso rivedere una settimana vecchia?** Sì: Analisi → Resoconto settimana e torna indietro con le frecce.
 
 ## 27. Limiti da conoscere
 
 - Con l'app chiusa non arrivano notifiche.
-- Il Focus Shield ricorda i siti da evitare, ma non può bloccarli.
+- «Senza distrazioni» ricorda i siti da evitare, ma non può bloccarli.
 - Claude e sito sono due archivi separati.
 - FocusLab non è uno strumento medico: per la salute parla con chi ti segue.

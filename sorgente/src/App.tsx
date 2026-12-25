@@ -32,7 +32,7 @@ const ls = (k: string, d: string) => { try { return localStorage.getItem(k) || d
 // mai durante il render (l'anteprima nel pannello usa il valore di default, solo lettura).
 const noteOf = (kind: string, commit = false) => {
   const [k, d] = kind.split(':');
-  if (k === 'weekly') return { file: `${d} - Weekly Review.md`, md: withStamps(weeklyMd(d), 'focus', 'weekly:' + d, commit), label: 'Weekly Review' };
+  if (k === 'weekly') return { file: `${d} - Weekly Review.md`, md: withStamps(weeklyMd(d), 'focus', 'weekly:' + d, commit), label: 'Resoconto della settimana' };
   if (k === 'monthly' || k === 'yearly') return { file: `${d} - ${SUB[k]}.md`, md: withStamps(resocontoMd(d), 'focus', kind, commit), label: titoloDi(d) };
   if (k === 'tracker') return { file: `${d} - Tracker.md`, md: withLink(withStamps(trackerMd(d), 'tracker', d, commit), `${d} - Focus`), label: 'Tracker' };
   const dd = d || today(); return { file: `${dd} - Focus.md`, md: withLink(withStamps(focusMd(dd), 'focus', 'focus:' + dd, commit), `${dd} - Tracker`), label: 'Focus' };
@@ -45,7 +45,7 @@ const periodo = (da: string, a: string) => ({ da, a });
 /** il foglio di calcolo: si sceglie il periodo e quali pagine metterci */
 function SalvaFoglio({ kind }: { kind: string }) {
   const s = useStore(), [k, d = ''] = kind.split(':'), oggi = today();
-  const PER: Record<string, [string, { da: string; a: string }]> = { ...(k === 'weekly' ? { q: ['Questa settimana', periodo(d, addDays(d, 6))] } : k === 'monthly' || k === 'yearly' ? { q: [titoloDi(d).replace(/.*Review (di|del) /, '').replace(/^./, c => c.toUpperCase()), periodo(d, d + '-99')] } : { sett: ['Questa settimana', periodo(mondayOf(oggi), oggi)], mese: ['Questo mese', periodo(oggi.slice(0, 8) + '01', oggi)], anno: ['Quest\'anno', periodo(oggi.slice(0, 5) + '01-01', oggi)] }), tutto: ['Tutto', periodo('', '9999')] } as any;
+  const PER: Record<string, [string, { da: string; a: string }]> = { ...(k === 'weekly' ? { q: ['Questa settimana', periodo(d, addDays(d, 6))] } : k === 'monthly' || k === 'yearly' ? { q: [titoloDi(d).replace(/^Resoconto (di|del) /, '').replace(/^./, c => c.toUpperCase()), periodo(d, d + '-99')] } : { sett: ['Questa settimana', periodo(mondayOf(oggi), oggi)], mese: ['Questo mese', periodo(oggi.slice(0, 8) + '01', oggi)], anno: ['Quest\'anno', periodo(oggi.slice(0, 5) + '01-01', oggi)] }), tutto: ['Tutto', periodo('', '9999')] } as any;
   const [per, setPer] = useState(PER.q ? 'q' : 'mese'), [no, setNo] = useState<string[]>([]), tutti = useMemo(() => fogli(PER[per][1].da, PER[per][1].a), [per, s, T.days]), l = tutti.filter(f => !no.includes(f.nome));
   const salva = async () => { const nome = `FocusLab - dati ${PER[per][0].toLowerCase()} - ${oggi}.xlsx`; toast(await salvaFile(nome, xlsx(l)) ? 'Foglio di calcolo salvato' : 'Non salvato'); };
   return <div className="card stack" style={{ padding: 14, gap: 12 }}>
@@ -66,8 +66,8 @@ function ObsModal({ kind, onClose }: { kind: string; onClose: () => void }) {
     <div className="stack" style={{ gap: 10, marginTop: 12 }}>
       {dove === 'foglio' ? <SalvaFoglio kind={kind} /> : opts.map(k => { const n = noteOf(k); return <div key={k} className="card" style={{ padding: 14 }}><div className="row"><div className="grow"><b style={{ fontWeight: 500 }}>{n.label}</b><div className="dim">{obs ? n.file : n.file.replace(/\.md$/, '.docx')}</div></div>
         {!obs ? <button className="btn w sm" onClick={() => doc(k)}><Download size={15} />Salva il documento</button> : fs ? <button className="btn w sm" onClick={() => go(k)}>Scrivi la nota</button> : <><button className="btn sm" onClick={() => { const c = noteOf(k, true); navigator.clipboard.writeText(c.md).then(() => { markWeekly(k); toast('Testo copiato'); }, () => toast('Copia non riuscita')); }}>Copia testo</button><a className="btn w sm" style={{ textDecoration: 'none' }} href={obsURI((SUB[k.split(':')[0]] || SUB.focus) + '/' + n.file, n.md)} target="_blank" rel="noopener" onClick={() => { noteOf(k, true); markWeekly(k); }}>Apri in Obsidian</a></>}</div></div>; })}
-      {obs && fs && <><label className="f">Cartella del vault — dentro ci vanno Focus, Tracker, Weekly, Monthly e Yearly Review, e Note<input className="inp" value={s.settings.dir} onChange={e => upd('settings', x => ({ ...x, dir: e.target.value }))} /></label>
-        <div className="row dim"><label className="row" style={{ gap: 6 }}><input type="checkbox" checked={s.settings.autoObs} onChange={e => upd('settings', x => ({ ...x, autoObs: e.target.checked }))} />Aggiorna da sola le note Focus e Weekly</label>
+      {obs && fs && <><label className="f">Cartella del vault — dentro ci vanno Focus, Tracker, i resoconti (Weekly, Monthly e Yearly Review) e Note<input className="inp" value={s.settings.dir} onChange={e => upd('settings', x => ({ ...x, dir: e.target.value }))} /></label>
+        <div className="row dim"><label className="row" style={{ gap: 6 }}><input type="checkbox" checked={s.settings.autoObs} onChange={e => upd('settings', x => ({ ...x, autoObs: e.target.checked }))} />Aggiorna da sola le note Focus e della settimana</label>
           <label className="row" style={{ gap: 6 }}><input type="checkbox" checked={!!T.settings.auto} onChange={e => { T.settings.auto = e.target.checked; tPersist('_settings'); }} />Aggiorna da sola la nota del Tracker</label></div>
         {s.settings.lastObs && <button className="btn sm ghost" style={{ alignSelf: 'flex-start' }} onClick={() => desk.api.shell.showItemInFolder(s.settings.lastObs).catch((e: any) => setMsg(e.message))}>Mostra nella cartella</button>}</>}
       {obs && !fs && st === 'available' && <button className="btn w" onClick={() => desk.api.install.request()}><Download size={16} />Installa come app (scrive da sola nel vault)</button>}
@@ -113,7 +113,7 @@ function SettingsPage() {
         <label className="f">Nome<input className="inp" value={st.name} onChange={e => S({ name: e.target.value })} /></label>
         <label className="f">Obiettivo di focus al giorno (minuti)<input className="inp" type="number" min="10" step="10" value={st.goalMin} onChange={e => S({ goalMin: Math.max(10, +e.target.value || 120) })} /></label>
         <label className="f">Siti e fonti di distrazione da evitare (uno per riga)<textarea className="inp" rows={4} value={sites} onChange={e => setSites(e.target.value)} onBlur={() => S({ sites: sites.split(/\n|,/).map(x => x.trim()).filter(Boolean) })} placeholder={'instagram.com\nYouTube\ntelefono'} /></label>
-        <p className="dim" style={{ margin: 0 }}>Il Focus Shield te li ricorda all'inizio. Bloccare davvero altri siti o app non è possibile da qui.</p></div>
+        <p className="dim" style={{ margin: 0 }}>«Senza distrazioni» te li ricorda all'inizio. Bloccare davvero altri siti o app non è possibile da qui.</p></div>
       <div className="card stack" style={{ gap: 10 }}><Tit ic={TimerI} c="obiettivi">Timer</Tit>
         <div className="row dim" style={{ fontSize: 13 }}><span className="grow">Modalità</span><span style={{ width: 90 }}>Lavoro (min)</span><span style={{ width: 90 }}>Pausa (min)</span></div>
         {Object.entries(MODES).map(([k, v]) => <div key={k} className="row" style={{ flexWrap: 'nowrap' }}><span className="grow">{v.l}</span>
@@ -127,14 +127,14 @@ function SettingsPage() {
         <label className="f">Cartella del vault<input className="inp" value={st.dir} onChange={e => { S({ dir: e.target.value }); T.settings.dir = e.target.value; tPersist('_settings'); }} /></label>
         {site && <><label className="f">Nome del vault, per «Apri in Obsidian»<input className="inp" value={vaultNome()} placeholder="Vuoto = quello aperto" onChange={e => S({ vault: e.target.value })} /></label>
         <label className="f">Cartella dentro il vault<input className="inp" value={vaultDir()} onChange={e => S({ vdir: e.target.value })} /></label></>}
-        <label className="row" style={{ gap: 8 }}><input type="checkbox" checked={st.autoObs} onChange={e => S({ autoObs: e.target.checked })} />Aggiorna da sola "data - Focus" e la Weekly Review</label>
+        <label className="row" style={{ gap: 8 }}><input type="checkbox" checked={st.autoObs} onChange={e => S({ autoObs: e.target.checked })} />Aggiorna da sola "data - Focus" e il resoconto della settimana</label>
         <label className="row" style={{ gap: 8 }}><input type="checkbox" checked={!!T.settings.auto} onChange={e => { T.settings.auto = e.target.checked; tPersist('_settings'); }} />Aggiorna da sola la nota del Tracker</label>
         <button className="btn" style={{ alignSelf: 'flex-start' }} onClick={() => nav.obs('menu')}><BookMarked size={16} />Salva adesso</button></div>
     </div><div className="stack">
       <div className="card stack" style={{ gap: 12 }}><Tit ic={BellRing} c="idee">Suoni e avvisi</Tit>
         <label className="row" style={{ gap: 8 }}><input type="checkbox" checked={st.chime} onChange={e => S({ chime: e.target.checked })} />Suono quando finisce una sessione o una pausa</label>
         <label className="row" style={{ gap: 8 }}><input type="checkbox" checked={suonaAvvisi()} onChange={e => S({ avvSuono: e.target.checked })} />Suono delle notifiche</label>
-        <p className="dim" style={{ margin: '-6px 0 0' }}>Blocchi del Planner, promemoria del Tracker e Weekly Review. Se lo spegni arrivano lo stesso, ma in silenzio.</p>
+        <p className="dim" style={{ margin: '-6px 0 0' }}>Blocchi del Planner, promemoria del Tracker e resoconti. Se lo spegni arrivano lo stesso, ma in silenzio.</p>
         {(st.chime || suonaAvvisi()) && <div className="stack" style={{ gap: 6 }}>
           <p className="dim" style={{ margin: 0 }}>Suoneria</p>
           <div className="seg" style={{ flexWrap: 'wrap' }}>{Object.entries(CHIMES).map(([k, l]) => <button key={k} className={st.chimeSound === k ? 'on' : ''} onClick={() => { S({ chimeSound: k }); playChime(k); }}>{l}</button>)}</div>
@@ -187,11 +187,11 @@ function Onboarding({ onAccedi }: { onAccedi?: () => void }) {
     if (hab.trim()) upd('habits', h => [...h, ...hab.split(',').map(x => x.trim()).filter(Boolean).map(n => ({ id: uid(), name: n, days: [] }))]);
   };
   const steps = [
-    <><h3>Benvenuto in FocusLab</h3><p className="mut">Concentration • Productivity • Habits. Due modalità: <b>Focus</b> per lavorare e <b>Tracker</b> per il diario del giorno. Come ti chiami?</p><input className="inp" autoFocus value={name} onChange={e => setName(e.target.value)} onKeyDown={e => e.key === 'Enter' && setStep(1)} placeholder="Il tuo nome" />{site && <div className="stack" style={{ gap: 12, marginTop: 16 }}><span className="dim">Senza account quello che scrivi resta su questo dispositivo.</span><Link /></div>}</>,
+    <><h3>Benvenuto in FocusLab</h3><p className="mut">Scegli una cosa da fare, avvia il timer e guarda i tuoi progressi. Nel <b>Tracker</b> tieni il diario della giornata. Come ti chiami?</p><input className="inp" autoFocus value={name} onChange={e => setName(e.target.value)} onKeyDown={e => e.key === 'Enter' && setStep(1)} placeholder="Il tuo nome" />{site && <div className="stack" style={{ gap: 12, marginTop: 16 }}><span className="dim">Senza account quello che scrivi resta su questo dispositivo.</span><Link /></div>}</>,
     <><h3>Il tuo ritmo</h3><p className="mut">Quante ore di concentrazione vuoi fare al giorno? Puoi cambiarlo quando vuoi.</p>
       <div className="row"><input type="range" min="0.5" max="8" step="0.5" value={goal} onChange={e => setGoal(+e.target.value)} className="grow" /><span className="mid" style={{ width: 90 }}>{fmtMin(goal * 60)}</span></div>
-      <p className="mut" style={{ marginTop: 18 }}>Modalità preferita</p><div className="seg">{['pomodoro', 'deep', 'sprint', 'long'].map(k => <button key={k} className={mode === k ? 'on' : ''} onClick={() => setMode(k)}>{MODES[k].l}</button>)}</div></>,
-    <><h3>Da dove parti?</h3><p className="mut">Facoltativo: un progetto su cui lavori e qualche abitudine (separate da virgola).</p>
+      <p className="mut" style={{ marginTop: 18 }}>Quanto dura una sessione?</p><div className="seg">{['pomodoro', 'deep', 'sprint', 'long'].map(k => <button key={k} className={mode === k ? 'on' : ''} onClick={() => setMode(k)}>{MODES[k].l} · {F.settings.modes[k][0]} min</button>)}</div></>,
+    <><h3>Da dove parti?</h3><p className="mut">Un progetto su cui lavori e qualche abitudine, separate da virgola. Puoi anche lasciare vuoto e premere «Inizia».</p>
       <div className="stack" style={{ gap: 10 }}><input className="inp" value={proj} onChange={e => setProj(e.target.value)} placeholder="Progetto, es. Il mio sito" /><input className="inp" value={hab} onChange={e => setHab(e.target.value)} placeholder="Abitudini, es. Leggere, Allenamento" /></div></>,
   ];
   return <div className="ov"><div className="modal" role="dialog" aria-label="Configurazione iniziale">{steps[step]}
@@ -202,13 +202,13 @@ function Onboarding({ onAccedi }: { onAccedi?: () => void }) {
 /* ---------- voto a fine sessione ---------- */
 function Rate({ ses, onClose }: { ses: Session; onClose: () => void }) {
   const L = ['', 'Molto distratto', 'Distratto', 'Normale', 'Concentrato', 'Totalmente concentrato'];
-  return <Modal title="Com'è andata la concentrazione?" sub={`${fmtMin(ses.sec / 60)}${ses.name ? ' su ' + ses.name : ''}. Il voto entra nel Focus Score.`} onClose={onClose}>
+  return <Modal title="Com'è andata la concentrazione?" sub={`${fmtMin(ses.sec / 60)}${ses.name ? ' su ' + ses.name : ''}. Il voto entra nel punteggio focus.`} onClose={onClose}>
     <div className="row" style={{ justifyContent: 'center', gap: 8, margin: '10px 0' }}>{[1, 2, 3, 4, 5].map(r => <button key={r} className="cb" data-tip={L[r]} aria-label={`${r} - ${L[r]}`} onClick={() => { rateSession(ses.id, r); onClose(); }}><span style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', fontSize: 12, lineHeight: 1.1 }}><Star size={17} fill={r >= 4 ? 'currentColor' : 'none'} />{r}</span></button>)}</div>
     <div className="acts"><button className="btn ghost" onClick={onClose}>Salta</button></div></Modal>;
 }
 
 /* ---------- scorciatoie da tastiera ---------- */
-const KEYS: [string, string][] = [['Spazio', 'Avvia o metti in pausa il timer'], ['N', 'Nuova nota (e vai alle Note)'], ['/', 'Cerca in tutta l\'app'], ['F', 'Entra nel Focus Shield'],
+const KEYS: [string, string][] = [['Spazio', 'Avvia o metti in pausa il timer'], ['N', 'Nuova nota (e vai alle Note)'], ['/', 'Cerca in tutta l\'app'], ['F', 'Senza distrazioni: schermo intero, senza avvisi'],
   ['S', 'Solo timer: riempie la finestra (S o Esc per uscire)'], ['T', 'Apri o chiudi la finestrella del timer'],
   ['D', 'Dashboard'], ['P', 'Planner'], ['A', 'Attività'], ['?', 'Questo elenco']];
 function KeysModal({ onClose }: { onClose: () => void }) {
@@ -343,14 +343,14 @@ export default function App() {
     <div className="main">
       <header className="top">
         <div className="hello">{greet()}{s.settings.name ? ', ' + s.settings.name : ''}</div>
-        <div className="tr">
+        <div className={'tr' + (running && (mode !== 'focus' || Page !== Dashboard) ? ' corre' : '')}>
           <Nuovo go={go} />
           <button className="sync" data-tip={sync.state + '. Tocca per l\'accesso'} aria-label={'Accesso. ' + sync.state} onClick={() => setAcc(true)}><Cloud size={17} /><i className={sync.state.startsWith('Sincronizzato') ? 'ok' : ''} /></button>
           <Campanella aperta={avv} onAperta={setAvv} />
           <button className="chipbtn" aria-label="Cerca" data-tip="Cerca ovunque (/)" onClick={() => setFind(true)}><Search size={16} /></button>
           <TemaTasto /><ColoriTasto />
           <button className="chipbtn" aria-label="Scorciatoie da tastiera" data-tip="Scorciatoie da tastiera (?)" onClick={() => setKeys(true)}><Keyboard size={16} /></button>
-          {running && (mode !== 'focus' || Page !== Dashboard) && <button className="chipbtn" onClick={() => go('dash')} data-tip="Torna al timer">{fmtClock(s.timer.total ? remaining() : elapsed())}</button>}
+          {running && (mode !== 'focus' || Page !== Dashboard) && <button className="chipbtn tempo" aria-label="Torna al timer" onClick={() => go('dash')} data-tip="Torna al timer">{fmtClock(s.timer.total ? remaining() : elapsed())}</button>}
           <div ref={sndRef} style={{ position: 'relative' }}><button className="chipbtn" aria-label="Suoni ambientali" data-tip="Suoni per concentrarti" style={anySound ? { background: 'var(--ink)', color: 'var(--dark)' } : undefined} onClick={() => setSnd(!snd)}><Volume2 size={16} /></button>
             {snd && <div className="card pop"><SoundsPanel /></div>}</div>
           <Profilo />
@@ -371,7 +371,7 @@ export default function App() {
     {keys && <KeysModal onClose={() => setKeys(false)} />}
     {recover && stale && <Recover onClose={() => setRecover(false)} />}
     {pronto && !s.settings.onboarded && !acc && <Onboarding onAccedi={typeof (globalThis as any).claude === 'undefined' && !conto() ? () => setAcc(true) : undefined} />}
-    {pronto && s.settings.onboarded && !daAccettare() && s.settings.tut === false && <div className="ov"><div className="modal" role="dialog" aria-label="Tutorial"><Tutorial onFine={() => { upd('settings', x => ({ ...x, tut: true })); toast('Pronto. Inizia scrivendo le cose da fare oggi.'); }} /></div></div>}
+    {pronto && s.settings.onboarded && !daAccettare() && s.settings.tut === false && <div className="ov"><div className="modal" role="dialog" aria-label="Tutorial"><Tutorial breve onFine={() => { upd('settings', x => ({ ...x, tut: true })); toast('Pronto. Scrivi la prima cosa da fare e premi «Inizia».'); }} /></div></div>}
     {pronto && !acc && daAccettare() && <Accetta />}
     {acc && <AccessoModal onClose={() => setAcc(false)} />}
     <Overlays />

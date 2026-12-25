@@ -51,8 +51,8 @@ export interface Distr { id: string; text: string; date: string; done?: boolean;
 export interface Timer { /** pausa scelta a mano dal pulsante «Pausa», senza una sessione prima */ sola?: boolean; mode: string; phase: 'work' | 'break'; total: number; startedAt: number | null; acc: number; name: string; projectId?: string; taskId?: string; habitId?: string; pauses: number; startTs: number | null; pausedAt?: number | null; hold?: number; after?: string; stacchi?: [number, number][]; fine?: number /* quando è finito davvero un timer rimasto aperto */ }
 
 export const MODES: Record<string, { l: string; d: string }> = {
-  pomodoro: { l: 'Pomodoro', d: '25 + 5' }, deep: { l: 'Deep Focus', d: '50 + 10' }, sprint: { l: 'Sprint', d: '15 + 5' },
-  long: { l: 'Long Focus', d: '90 + 15' }, custom: { l: 'Personalizzato', d: 'scegli tu' }, stopwatch: { l: 'Cronometro', d: 'senza limite' },
+  pomodoro: { l: 'Pomodoro', d: '25 + 5' }, deep: { l: 'Profondo', d: '50 + 10' }, sprint: { l: 'Breve', d: '15 + 5' },
+  long: { l: 'Lungo', d: '90 + 15' }, custom: { l: 'Personalizzato', d: 'scegli tu' }, stopwatch: { l: 'Cronometro', d: 'senza limite' },
 };
 export const COLORS = ['#2f5d8a', '#cf4a3c', '#e4b03a', '#73855a', '#7a6ea8', '#2f8a84', '#d9803f', '#9c5578', '#8a5a3b', '#5aa0c8', '#d47a9a', '#5b6573'];
 /** il colore meno usato dai progetti: finché ce n'è uno libero, due progetti non si confondono */
@@ -1373,4 +1373,4 @@ export async function trackerInCalendario() {
   upd('settings', s => ({ ...s, trackCal: ora })); return r;
 }
 const wkAlerted = new Set<string>();
-setInterval(() => { const m = weeklyDue(); if (m && !wkAlerted.has(m)) { wkAlerted.add(m); chimeAvviso(); notify('Weekly Review pronta: puoi salvarla.'); } }, 60000);
+setInterval(() => { const m = weeklyDue(); if (m && !wkAlerted.has(m)) { wkAlerted.add(m); chimeAvviso(); notify('Il resoconto della settimana è pronto: puoi salvarlo.'); } }, 60000);

@@ -209,9 +209,9 @@ export function ColoriTasto() {
   useEffect(() => { if (!ap) return; const c = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setAp(false); }, k = (e: KeyboardEvent) => e.key === 'Escape' && setAp(false);
     addEventListener('mousedown', c); addEventListener('keydown', k); return () => { removeEventListener('mousedown', c); removeEventListener('keydown', k); }; }, [ap]);
   return <div ref={ref} style={{ position: 'relative' }}><button className="chipbtn" aria-label="Cambia tema" aria-expanded={ap} data-tip={ap ? undefined : 'Cambia tema'} onClick={() => setAp(!ap)}><Palette size={16} /></button>
-    {ap && <div className="menu temit" role="menu">{TEMI.map(([k, l, d, c]) => <button key={k} role="menuitemradio" aria-checked={o === k} className="mi" onClick={() => setColori(k)}><Campione c={c} /><span className="grow"><b>{l}</b><small>{d}</small></span>{o === k && <Check size={17} />}</button>)}</div>}</div>;
+    {ap && <div className="menu temit" role="menu"><div className="solotel"><TemaScelta /></div>{TEMI.map(([k, l, d, c]) => <button key={k} role="menuitemradio" aria-checked={o === k} className="mi" onClick={() => setColori(k)}><Campione c={c} /><span className="grow"><b>{l}</b><small>{d}</small></span>{o === k && <Check size={17} />}</button>)}</div>}</div>;
 }
-export function TemaTasto() { useBus(); const b = scuro(); return <button className="chipbtn" aria-label={b ? 'Passa al chiaro' : 'Passa allo scuro'} data-tip={b ? 'Modalità chiara' : 'Modalità scura'} onClick={() => setTema(b ? 'chiaro' : 'scuro')}>{b ? <Sun size={16} /> : <Moon size={16} />}</button>; }
+export function TemaTasto() { useBus(); const b = scuro(); return <button className="chipbtn solopc" aria-label={b ? 'Passa al chiaro' : 'Passa allo scuro'} data-tip={b ? 'Modalità chiara' : 'Modalità scura'} onClick={() => setTema(b ? 'chiaro' : 'scuro')}>{b ? <Sun size={16} /> : <Moon size={16} />}</button>; }
 /** Nelle finestre: prima le informazioni di base, il resto sotto una freccetta. `scritte` = cosa c'è già dentro, così non resta nascosto */
 export function Altre({ c, scritte = [], children }: { c: string; scritte?: (string | false | undefined | null | 0)[]; children: React.ReactNode }) {
   const [ap, setAp] = useState(false), l = scritte.filter(Boolean) as string[], txt = l.join(', ');

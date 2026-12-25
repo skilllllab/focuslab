@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { Check, MoonStar, Play, Plus, Star, CalendarDays } from 'lucide-react';
-import { F, upd, useStore, today, addDays, uid, fmtMin, dayLabel, cap, conE, isToday, plannedOn, raggruppa, secOn, fatti, rispetto, giornoDaChiudere, Task, Prio } from './lib';
-import { Modal, Txt, toast } from './ui';
+import React, { useEffect, useRef, useState } from 'react';
+import { Check, MoonStar, Play, Plus, Star, CalendarDays, Flame } from 'lucide-react';
+import { F, upd, useStore, today, addDays, uid, fmtMin, dayLabel, cap, conE, isToday, plannedOn, raggruppa, secOn, fatti, rispetto, giornoDaChiudere, Task, Prio, streak, activeDay, range, mondayOf } from './lib';
+import { Modal, Txt, toast, festa } from './ui';
 import { leggi, campiDi } from './veloce';
 
 const COL = { fatto: 'var(--olive)', parte: 'var(--yellow)', saltato: 'var(--red)' }, NOME = { fatto: 'rispettato', parte: 'in parte', saltato: 'saltato' };
@@ -59,4 +59,25 @@ export function LeTre({ toggle, avvia }: { toggle: (t: Task) => void; avvia: (t:
   return <div className="card hov" style={{ gridColumn: '1/-1' }}><div className="ch"><Star size={18} /><h2>Le tre cose di oggi</h2><span className="r">{l.filter(t => t.done).length}/{l.length}</span></div>
     <div className="stack" style={{ gap: 6 }}>{l.map(t => <div key={t.id} className="row" style={{ flexWrap: 'nowrap' }}><button className={'chk' + (t.done ? ' on' : '')} aria-label={(t.done ? 'Segna da fare: ' : 'Segna come fatta: ') + t.title} onClick={() => toggle(t)}>{t.done && <Check size={14} strokeWidth={3} />}</button>
       <Txt className="grow" style={t.done ? { textDecoration: 'line-through', opacity: .6 } : { fontWeight: 600 }}>{conE(t) + t.title}</Txt>{!t.done && <button className="ib" aria-label={'Avvia il timer su ' + t.title} data-tip="Avvia il timer" onClick={() => avvia(t)}><Play size={14} /></button>}</div>)}</div></div>;
+}
+
+/** La spinta di oggi sotto il timer: obiettivo del giorno, serie e i giorni della settimana. Usa solo dati già salvati;
+ *  in `fl-obj` resta il giorno in cui ha già festeggiato (solo su questo dispositivo). */
+export function Spinta({ min, fatte, tot, mese }: { min: number; fatte: number; tot: number; mese: React.ReactNode }) {
+  const s = useStore(), obj = s.settings.goalMin || 120, preso = min >= obj, pct = Math.min(100, Math.round(min / obj * 100));
+  const serie = streak(), oggi = today(), settimana = range(mondayOf(oggi), addDays(mondayOf(oggi), 6)), box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!preso) return;
+    try { if (localStorage.getItem('fl-obj') === oggi) return; localStorage.setItem('fl-obj', oggi); } catch (e) { return; }
+    const r = box.current?.getBoundingClientRect(); if (r) festa(r.left + r.width / 2, r.top + r.height / 2, 80); toast('Obiettivo di oggi raggiunto!');
+  }, [preso, oggi]);
+  return <div ref={box} className={'spinta' + (preso ? ' presa-ob' : '')}>
+    <div className="sp-t"><span><b>{fmtMin(min)}</b> di focus oggi</span><span className="dim">{preso ? 'Obiettivo raggiunto ✓' : `ne mancano ${fmtMin(obj - min)}`}</span></div>
+    <div className="bar" role="progressbar" aria-label="Obiettivo di focus di oggi" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}><i style={{ width: pct + '%' }} /></div>
+    <div className="sp-g">{settimana.map(d => { const ok = d <= oggi && activeDay(d), nome = cap(dayLabel(d, { weekday: 'long' }));
+      return <span key={d} className={'sp-d' + (ok ? ' ok' : '') + (d === oggi ? ' oggi-d' : '') + (d > oggi ? ' poi' : '')} role="img" aria-label={nome + (ok ? ': fatto' : d > oggi ? ': da venire' : ': niente')}>
+        <i>{ok && <Check size={13} strokeWidth={3} />}</i>{cap(dayLabel(d, { weekday: 'narrow' }))}</span>; })}</div>
+    <div className="sp-s"><span className="sp-f"><Flame size={17} />serie <b>{serie}</b> {serie === 1 ? 'giorno' : 'giorni'}</span><span><b>{fatte}/{tot}</b> attività</span><span>{mese}</span></div>
+    {serie > 0 && !activeDay(oggi) && <p className="dim">Fai una sessione o spunta qualcosa oggi per non perdere la serie.</p>}
+  </div>;
 }

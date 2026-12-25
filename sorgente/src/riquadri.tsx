@@ -8,7 +8,7 @@ import { toast } from './ui';
 export interface Rq { k: string; t: string; x: number; w: number; min?: number; el: React.ReactNode }
 /** nomi e posti di partenza: l'ordine è anche quello in cui si leggono sul telefono */
 export const POSTI: Omit<Rq, 'el'>[] = [
-  { k: 'timer', t: 'Timer', x: 0, w: 2, min: 2 }, { k: 'score', t: 'Focus Score', x: 0, w: 1 }, { k: 'badge', t: 'Prossimo traguardo', x: 0, w: 1 }, { k: 'prossimo', t: 'Prossimo', x: 1, w: 1 }, { k: 'abitudini', t: 'Abitudini', x: 1, w: 1 },
+  { k: 'timer', t: 'Timer', x: 0, w: 2, min: 2 }, { k: 'score', t: 'Punteggio focus', x: 0, w: 1 }, { k: 'badge', t: 'Prossimo traguardo', x: 0, w: 1 }, { k: 'prossimo', t: 'Prossimo', x: 1, w: 1 }, { k: 'abitudini', t: 'Abitudini', x: 1, w: 1 },
   { k: 'tre', t: 'Le tre cose di oggi', x: 2, w: 2 }, { k: 'attivita', t: 'Attività', x: 2, w: 2, min: 2 }, { k: 'scrivi', t: 'Scrivi al volo', x: 2, w: 2 }, { k: 'oggi', t: 'Fatto oggi', x: 2, w: 2 }, { k: 'settimana', t: 'Fatto questa settimana', x: 0, w: 4 },
 ];
 /** quello che hai scelto tu, più i riquadri nuovi che non c'erano ancora quando l'hai salvato */

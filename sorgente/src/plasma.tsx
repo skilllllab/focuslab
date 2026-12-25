@@ -45,7 +45,7 @@ void main(){
   gl_FragColor=vec4(o,1.)*smoothstep(1.,.985,r);
 }`;
 export function Plasma({ size, p, va, pausa, caldo = false }: { size: number; p: number; va: boolean; pausa: boolean; caldo?: boolean }) {
-  const cv = useRef<HTMLCanvasElement>(null), dati = useRef({ p, va, pausa }), [no, setNo] = useState(false);
+  const cv = useRef<HTMLCanvasElement>(null), dati = useRef({ p, va, pausa }), [no, setNo] = useState(false), ridisegna = useRef(() => { });
   dati.current = { p, va, pausa };
   useEffect(() => {
     const c = cv.current; if (!c) return; const w = c.ownerDocument.defaultView || window; /* nella finestrella il timer ha una finestra sua */
@@ -66,18 +66,31 @@ export function Plasma({ size, p, va, pausa, caldo = false }: { size: number; p:
       ux = x; uy = y; ut = e.timeStamp; mx = x; my = y;
     };
     zona.addEventListener('pointermove', mosso); zona.addEventListener('pointerdown', mosso);
-    const giro = (t: number) => {
-      id = w.requestAnimationFrame(giro); if (t - prima < (calmo.matches ? 900 : 31)) return; /* 30 immagini al secondo bastano e risparmiano batteria */
-      const dt = Math.min(.1, (t - prima) / 1000), o = dati.current, k = calmo.matches ? 1 : dt * 2; prima = t;
-      P += (o.p - P) * k; E += ((o.va ? 1 : 0) - E) * k; B += ((o.pausa ? 1 : 0) - B) * k; if (!calmo.matches) T += dt * (.35 + .65 * E);
+    const passo = (t: number) => {
+      const fermo = calmo.matches, dt = fermo ? 0 : Math.min(.1, (t - prima) / 1000), o = dati.current, k = fermo ? 1 : dt * 2; prima = t;
+      P += (o.p - P) * k; E += ((o.va ? 1 : 0) - E) * k; B += ((o.pausa ? 1 : 0) - B) * k; if (fermo) S = K = vK = 0; else T += dt * (.35 + .65 * E);
       vK += (-K * 42 - vK * 2.6) * dt; K = Math.max(-.6, Math.min(.6, K + vK * dt)); S *= Math.exp(-dt * 1.5);
       gl.uniform2f(uM, mx, my); gl.uniform1f(uS, S); gl.uniform1f(uK, K); gl.uniform1f(uQ, t / 1000 % 1000);
       gl.viewport(0, 0, c.width, c.height); gl.uniform2f(uR, c.width, c.height); gl.uniform1f(uT, T); gl.uniform1f(uP, P); gl.uniform1f(uE, E); gl.uniform1f(uB, B); gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
-    id = w.requestAnimationFrame(giro);
-    const perso = (e: Event) => { e.preventDefault(); w.cancelAnimationFrame(id); setNo(true); }; c.addEventListener('webglcontextlost', perso);
-    return () => { w.cancelAnimationFrame(id); zona.removeEventListener('pointermove', mosso); zona.removeEventListener('pointerdown', mosso); c.removeEventListener('webglcontextlost', perso); gl.getExtension('WEBGL_lose_context')?.loseContext(); };
+    /* un solo giro alla volta, e solo quando serve: fermo se la sfera è fuori dallo schermo, se la pagina è nascosta
+       o se il dispositivo chiede meno movimento (allora basta un'immagine, rifatta quando il livello cambia) */
+    const doc = c.ownerDocument; let vista = true, rotto = false;
+    const giro = (t: number) => { id = 0; if (calmo.matches) return regola(); id = w.requestAnimationFrame(giro); if (t - prima >= 31) passo(t); }; /* 30 immagini al secondo bastano e risparmiano batteria */
+    const regola = () => {
+      const gira = !rotto && vista && !doc.hidden && !calmo.matches;
+      if (gira && !id) { prima = w.performance.now() - 31; id = w.requestAnimationFrame(giro); }
+      if (!gira && id) { w.cancelAnimationFrame(id); id = 0; }
+      if (!gira && !rotto && vista && !doc.hidden) passo(w.performance.now());
+    };
+    let ult = [-1, 0, 0, 0];
+    ridisegna.current = () => { if (id || rotto || !vista || doc.hidden) return; const o = dati.current, n = [o.p, +o.va, +o.pausa, c.width]; if (Math.abs(n[0] - ult[0]) < .004 && n[1] === ult[1] && n[2] === ult[2] && n[3] === ult[3]) return; ult = n; passo(w.performance.now()); };
+    const IO = (w as typeof window).IntersectionObserver, oss = IO && new IO(l => { vista = l[l.length - 1].isIntersecting; regola(); }); oss?.observe(c);
+    doc.addEventListener('visibilitychange', regola); calmo.addEventListener?.('change', regola); regola();
+    const perso = (e: Event) => { e.preventDefault(); rotto = true; regola(); setNo(true); }; c.addEventListener('webglcontextlost', perso);
+    return () => { rotto = true; regola(); oss?.disconnect(); doc.removeEventListener('visibilitychange', regola); calmo.removeEventListener?.('change', regola); ridisegna.current = () => { }; zona.removeEventListener('pointermove', mosso); zona.removeEventListener('pointerdown', mosso); c.removeEventListener('webglcontextlost', perso); gl.getExtension('WEBGL_lose_context')?.loseContext(); };
   }, []);
   const px = Math.round(Math.min(560, size * .94 * Math.min(1.5, window.devicePixelRatio || 1)));
+  useEffect(() => ridisegna.current(), [p, va, pausa, px]); // con meno movimento non c'è un giro: l'immagine si rifà solo qui
   return <div className="acqua" aria-hidden="true">{no ? <><i /><i /></> : <canvas ref={cv} width={px} height={px} />}</div>;
 }

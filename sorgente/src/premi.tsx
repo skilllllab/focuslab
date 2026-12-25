@@ -125,7 +125,7 @@ export function Profilo() {
     <button className="avatar" style={{ borderColor: lv.c }} aria-label="Il tuo profilo" aria-expanded={open} onClick={() => { setFisso(!fisso); setOpen(!fisso); }}>{foto ? <img src={foto} alt="" /> : s.settings.name ? s.settings.name[0].toUpperCase() : <UserRound size={18} />}</button>
     {open && <div className="popw"><div className="card" style={{ background: 'var(--card)' }}>
       <div className="row" style={{ flexWrap: 'nowrap' }}><Medaglia size={46} c={lv.c} /><div className="grow"><b style={{ fontSize: 17 }}>{lv.n}</b><div className="dim">{s.settings.name || 'Il tuo profilo'}</div></div></div>
-      <div className="g2 duo"><div><span className="mid">{st} ⭐</span><small>stelle</small></div><div><span className="mid">{sc}<i>/100</i></span><small>Focus Score oggi</small></div></div>
+      <div className="g2 duo"><div><span className="mid">{st} ⭐</span><small>stelle</small></div><div><span className="mid">{sc}<i>/100</i></span><small>punteggio di oggi</small></div></div>
       <div className="bar"><i style={{ width: lv.frac * 100 + '%', background: 'var(--yellow)' }} /></div>
       <p className="dim" style={{ margin: '4px 0 12px' }}>{lv.next ? `${lv.next.da - st} stelle per ${lv.next.n}` : 'Livello più alto'}</p>
       <div className="row" style={{ gap: 6 }}><label className="btn sm" style={{ cursor: 'pointer' }}><Camera size={14} />{foto ? 'Cambia foto' : 'Carica foto'}<input type="file" accept="image/*" hidden onChange={e => { carica(e.target.files?.[0]); e.target.value = ''; }} /></label>

@@ -23,7 +23,7 @@ function altri(days: string[]): Consiglio[] {
   if (sv.length >= 4) { const m = media(sv), sc = Math.sqrt(media(sv.map(x => (x - m) ** 2))); if (sc > 60) fix('Sveglia irregolare', `cambia di ${fmtMin(sc)}`, 'Scegli un orario di sveglia e tienilo anche nel fine settimana: aiuta il sonno più di una notte lunga.', 6); }
   const ris = su('risvegli'); if (ris !== undefined && ris >= 2) fix('Ti svegli spesso di notte', `${v1(ris)} volte a notte`, 'Niente schermi e caffè nelle ore prima di dormire. Se continua, parlane con il medico.', 5);
   const qs = su('qualita_sonno'); if (qs !== undefined && qs <= 5) fix('Sonno poco riposante', `${v1(qs)}/10`, 'Stanza buia e fresca, e il telefono lontano dal letto.', 5);
-  ([['umore', 'Umore basso', 'Segna cosa è successo nei giorni peggiori. Se resta basso per giorni, parlane con chi ti segue.'], ['energia', 'Poca energia', 'Metti le cose difficili nell\'ora in cui stai meglio e tieni le sessioni corte.'], ['motivazione', 'Poca motivazione', 'Parti con un solo Sprint da 15 minuti sulla cosa più piccola.']] as const)
+  ([['umore', 'Umore basso', 'Segna cosa è successo nei giorni peggiori. Se resta basso per giorni, parlane con chi ti segue.'], ['energia', 'Poca energia', 'Metti le cose difficili nell\'ora in cui stai meglio e tieni le sessioni corte.'], ['motivazione', 'Poca motivazione', 'Parti con una sola sessione breve da 15 minuti sulla cosa più piccola.']] as const)
     .forEach(([k, t, c]) => { const x = su(k); if (x !== undefined && x <= 4) fix(t, `${v1(x)}/10`, c, 6); });
   ([['ansia', 'Ansia alta', 'Prima di iniziare, scrivi cosa ti preoccupa e una sola azione da fare. Se resta alta, parlane con chi ti segue.'], ['nervosismo', 'Nervosismo alto', 'Fai pause vere tra una sessione e l\'altra: alzati, cammina, bevi.'], ['dolore', 'Dolore frequente', 'Segna sede e momento: è utile da portare al medico.']] as const)
     .forEach(([k, t, c]) => { const x = su(k); if (x !== undefined && x >= (k === 'dolore' ? 5 : 6)) fix(t, `${v1(x)}/10`, c, 6); });
@@ -62,7 +62,7 @@ function altri(days: string[]): Consiglio[] {
   per(todo.filter(t => t.priority === 'alta' && da(t.created) >= 7), 7, 'Priorità alta ferma', x => `da ${da(x.created)} gg`, 'Falle una sessione oggi, o abbassa la priorità.');
   per(todo.filter(t => t.est && secDi(t.id) / 60 > t.est * 1.2), 5, 'Oltre la stima', x => `${fmtMin(secDi(x.id) / 60)} su ${fmtMin(x.est!)}`, 'Spezzala in due pezzi più piccoli e chiudi il primo.');
   per(todo.filter(t => { const l = F.sessions.filter(s => s.taskId === t.id); return l.length && l.every(s => da(s.date) >= 4); }), 5, 'Iniziata e mollata', x => fmtMin(secDi(x.id) / 60), 'Decidi il prossimo passo, piccolo, e mettilo nel Planner.');
-  per(todo.filter(t => da(t.created) >= 14 && !secDi(t.id)), 3, 'Mai iniziata', x => `da ${da(x.created)} gg`, 'Se conta, dalle uno Sprint da 15 minuti. Se no, riportala tra le Idee o cancellala.');
+  per(todo.filter(t => da(t.created) >= 14 && !secDi(t.id)), 3, 'Mai iniziata', x => `da ${da(x.created)} gg`, 'Se conta, dalle una sessione breve da 15 minuti. Se no, riportala tra le Idee o cancellala.');
   const senzaStima = todo.filter(t => !t.est).length; if (senzaStima >= 2) fix('Attività senza stima', `${senzaStima}`, 'Scrivi quanto pensi di metterci: aiuta a non riempire troppo la giornata.', 2, 'tasks', 'Apri le attività');
   const senzaProg = todo.filter(t => !t.projectId).length; if (F.projects.length && senzaProg >= 3) fix('Attività senza progetto', `${senzaProg}`, 'Collegale a un progetto, così vedi dove va davvero il tuo tempo.', 2, 'tasks', 'Apri le attività');
   F.goals.filter(o => !o.doneOn && !o.deadline).slice(0, 3).forEach(o => fix(`Obiettivo senza scadenza: ${conE(o)}${o.name}`, '', 'Dagli una data: senza, è facile rimandarlo per sempre.', 2, 'goals', 'Apri gli obiettivi'));
@@ -139,14 +139,14 @@ export function consigli(periodo: string[]): Consiglio[] {
   }
   const att = days.filter(d => secOn(d)).length, attP = prev.filter(d => secOn(d)).length;
   if (n >= 3 && att / n >= .7) out.push({ ok: true, peso: 6, t: 'Sei costante', ora: `${att} giorni su ${n}`, prima: `${attP} su ${prev.length}`, consiglio: 'Lavorare quasi ogni giorno conta più di una giornata lunghissima.' });
-  else if (n >= 4) out.push({ ok: false, peso: 8, t: 'Troppi giorni vuoti', ora: `${att} giorni su ${n}`, prima: `${attP} su ${prev.length}`, consiglio: 'Nei giorni no fai solo uno Sprint da 15 minuti: serve a non spezzare la serie.', go: 'dash', btn: 'Vai al timer' });
+  else if (n >= 4) out.push({ ok: false, peso: 8, t: 'Troppi giorni vuoti', ora: `${att} giorni su ${n}`, prima: `${attP} su ${prev.length}`, consiglio: 'Nei giorni no fai solo una sessione breve da 15 minuti: serve a non spezzare la serie.', go: 'dash', btn: 'Vai al timer' });
   const ob = days.filter(d => secOn(d) / 60 >= g).length, tipo = att ? sec / 60 / att : 0;
   if (att) ob / n >= .5 ? out.push({ ok: true, peso: 5, t: 'Raggiungi il tuo obiettivo del giorno', ora: `${ob} giorni su ${n}`, consiglio: `Centri spesso i ${fmtMin(g)} al giorno.${ob === n ? ' Puoi provare ad alzarli di mezz\'ora.' : ''}` })
     : out.push({ ok: false, peso: 6, t: 'Obiettivo del giorno lontano', ora: `${ob} giorni su ${n}`, consiglio: tipo < g * .6 ? `Quando lavori fai in media ${fmtMin(tipo)}, ma l'obiettivo è ${fmtMin(g)}. Abbassalo a ${fmtMin(Math.max(15, Math.ceil(tipo * 1.15 / 15) * 15))}, centralo, e poi rialzalo.` : `Nei giorni in cui lavori sei vicino: ti manca poco più di ${fmtMin(Math.max(5, g - tipo))}.`, go: 'settings', btn: 'Cambia obiettivo' });
   if (ss.length >= 4) {
     const fin = ss.filter(s => s.completed).length / ss.length, rotte = ss.filter(s => !s.completed), dopo = media(rotte.map(s => s.sec / 60));
     fin >= .75 ? out.push({ ok: true, peso: 5, t: 'Porti a termine le sessioni', ora: `${Math.round(fin * 100)}%`, consiglio: 'La durata che hai scelto è quella giusta per te.' })
-      : out.push({ ok: false, peso: 7, t: 'Interrompi molte sessioni', ora: `${Math.round((1 - fin) * 100)}% interrotte`, consiglio: `Le fermi in media dopo ${fmtMin(dopo)}. ${dopo < 25 ? 'Scegli lo Sprint da 15 minuti' : dopo < 50 ? 'Scegli il Pomodoro da 25 minuti' : 'Accorcia la durata del timer a quel tempo, oppure usa il Cronometro'}: finirne una corta vale più che spezzarne una lunga.`, go: 'dash', btn: 'Cambia timer' });
+      : out.push({ ok: false, peso: 7, t: 'Interrompi molte sessioni', ora: `${Math.round((1 - fin) * 100)}% interrotte`, consiglio: `Le fermi in media dopo ${fmtMin(dopo)}. ${dopo < 25 ? 'Scegli la sessione breve da 15 minuti' : dopo < 50 ? 'Scegli il Pomodoro da 25 minuti' : 'Accorcia la durata del timer a quel tempo, oppure usa il Cronometro'}: finirne una corta vale più che spezzarne una lunga.`, go: 'dash', btn: 'Cambia timer' });
     const pz = media(ss.map(s => s.pauses));
     if (pz > 1.5) out.push({ ok: false, peso: 6, t: 'Ti fermi spesso', ora: `${pz.toFixed(1)} pause per sessione`, prima: sp.length ? media(sp.map(s => s.pauses)).toFixed(1) : undefined, consiglio: 'Quando ti viene in mente altro scrivilo come Distrazione e continua, invece di fermare il timer.', go: 'shield', btn: 'Prova Focus Shield' });
     else out.push({ ok: true, peso: 3, t: 'Poche interruzioni', ora: `${pz.toFixed(1)} pause per sessione`, consiglio: 'Una volta partito resti sul lavoro.' });
@@ -184,7 +184,7 @@ export function consigli(periodo: string[]): Consiglio[] {
   if (ea.n >= 3) Math.abs(ea.pct) <= 20 ? out.push({ ok: true, peso: 3, t: 'Stime precise', ora: `${ea.pct >= 0 ? '+' : ''}${ea.pct}%`, consiglio: 'Sai quanto ti serve: i tuoi piani sono affidabili.' })
     : out.push({ ok: false, peso: 4, t: ea.pct > 0 ? 'Le cose durano più del previsto' : 'Le cose durano meno del previsto', ora: `${ea.pct > 0 ? '+' : ''}${ea.pct}%`, consiglio: ea.pct > 0 ? `Quando stimi 60 minuti, scrivine ${Math.round(60 * (1 + ea.pct / 100))}.` : 'Puoi stringere le stime e far entrare una cosa in più.', go: 'tasks', btn: 'Rivedi le stime' });
   const dh = distrHours(days);
-  if (dh.n >= 3 && dh.top) out.push({ ok: false, peso: 4, t: 'Quando ti distrai', ora: `${pad(dh.top.from)}:00–${pad(dh.top.from + 4)}:00`, consiglio: 'In queste ore metti cose leggere, o usa il Focus Shield.', go: 'planner', btn: 'Sistema il Planner' });
+  if (dh.n >= 3 && dh.top) out.push({ ok: false, peso: 4, t: 'Quando ti distrai', ora: `${pad(dh.top.from)}:00–${pad(dh.top.from + 4)}:00`, consiglio: 'In queste ore metti cose leggere, o usa «Senza distrazioni».', go: 'planner', btn: 'Sistema il Planner' });
   // sonno e focus: solo se ci sono abbastanza notti da una parte e dall'altra
   const so = m30.map(d => ({ h: parseFloat(String(T.days[d]?.sonno_ore ?? '').replace(',', '.')), m: secOn(d) / 60 })).filter(x => x.h > 0), lu = so.filter(x => x.h >= 7), co = so.filter(x => x.h < 7);
   if (lu.length >= 4 && co.length >= 4) { const a = media(lu.map(x => x.m)), b = media(co.map(x => x.m));
@@ -244,7 +244,7 @@ export function Numeri({ days }: { days: string[] }) {
     <Riquadro l="Pause" v={fmtMin(a.pausa / 60)} s={delta(a.pausa, b.pausa)} p={a.pausa / Math.max(1, a.pausa + a.sec)} di="del tempo tra focus e pause" />
     <Riquadro l="Attività completate" v={a.fatte} s={delta(a.fatte, b.fatte)} />
     <Riquadro l="Voto medio" v={a.voto ? a.voto.toFixed(1) + '/5' : '—'} s={b.voto ? `prima: ${b.voto.toFixed(1)}/5` : ''} p={a.voto / 5} di="del voto massimo" />
-    <Riquadro l="Focus Score" v={a.score + '/100'} s={b.ss.length ? `prima: ${b.score}/100` : ''} p={a.score / 100} />
+    <Riquadro l="Punteggio focus" v={a.score + '/100'} s={b.ss.length ? `prima: ${b.score}/100` : ''} p={a.score / 100} />
     <Riquadro l="Obiettivo del giorno" v={`${centrati} ${centrati === 1 ? 'volta' : 'volte'}`} s={`su ${n} giorni`} p={centrati / n} di="dei giorni" />
   </div>;
 }
