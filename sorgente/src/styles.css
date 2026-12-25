@@ -819,5 +819,7 @@ body{font-size:15px}h1{letter-spacing:-.5px}
   .mgr :has(>.inp:not(.mgt)){flex-wrap:wrap}.mgr .inp:not(.mgt){flex:1 1 calc(100% - 40px);width:auto}
 }
 /* ritorno alla Suite Lab: sul telefono in cima alla pagina, sul computer nel menu di lato */
-a.lv,.suite{text-decoration:none}.suite{display:none}
-@media (max-width:720px){.suite{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:-12px 0 6px;color:var(--mut);font-size:14.5px}.suite b{color:var(--ink)}}
+a.lv{text-decoration:none}
+.suite{position:relative;flex:none;width:44px;height:44px;margin:0 2px 0 -6px;z-index:20;text-decoration:none}.suite span{position:absolute;left:6px;top:6px;display:flex;align-items:center;gap:9px;box-sizing:border-box;width:32px;height:32px;padding-left:5px;overflow:hidden;border-radius:16px;background:#2fc0b0;color:#07211f;font:700 15px/32px system-ui,"Segoe UI",sans-serif;white-space:nowrap;transition:width .24s cubic-bezier(.3,1.3,.5,1)}.suite span svg{flex:none}
+.suite.tel{display:none}@media (max-width:720px){.top .suite{display:none}.suite.tel{display:block;margin:-12px 0 -6px -6px}}
+.suite.apre span,.suite:focus-visible span{width:114px;box-shadow:0 3px 12px #0005}.suite:focus-visible{outline:0}.suite:focus-visible span{outline:3px solid #f2b01e;outline-offset:2px}@media(hover:hover){.suite:hover span{width:114px;box-shadow:0 3px 12px #0005}}@media(prefers-reduced-motion:reduce){.suite span{transition:none}}
