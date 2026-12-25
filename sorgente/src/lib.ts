@@ -718,8 +718,8 @@ export function refName(sc: BadgeScope = 'all', ref?: string): string | undefine
 export const sayVal = (v: number, u: Unit) => u === 'h' ? fmtMin(Math.floor(v * 60 + EPS)) : u === 'gg' ? Math.floor(v) + (Math.floor(v) === 1 ? ' giorno' : ' giorni') : String(Math.floor(v));
 const FIXED: { id: string; emoji: string; name: string; desc: string; kind: BadgeKind; target: number; mode: BadgeMode }[] = [
   { id: 'd3', emoji: '🌱', name: 'Tre ore in un giorno', desc: 'Una giornata con 3 ore di focus.', kind: 'giorno', target: 3, mode: 'giorno' },
-  { id: 'd6', emoji: '🔥', name: 'Sei ore di focus', desc: 'Sei ore di concentrazione in una sola giornata: la giornata piena.', kind: 'giorno', target: 6, mode: 'giorno' },
-  { id: 'd8', emoji: '⚡', name: 'Otto ore di focus', desc: 'Otto ore in una sola giornata: una giornata di lavoro intera, tutta concentrata.', kind: 'giorno', target: 8, mode: 'giorno' },
+  { id: 'd6', emoji: '🔥', name: 'Sei ore di focus', desc: 'Sei ore di concentrazione in un giorno solo. Una giornata bella piena.', kind: 'giorno', target: 6, mode: 'giorno' },
+  { id: 'd8', emoji: '⚡', name: 'Otto ore di focus', desc: 'Otto ore in un giorno solo, come un\'intera giornata di lavoro.', kind: 'giorno', target: 8, mode: 'giorno' },
   { id: 's7', emoji: '📅', name: 'Sette giorni di fila', desc: 'Una settimana intera senza saltare un giorno.', kind: 'serie', target: 7, mode: 'ripeti' },
   { id: 's30', emoji: '🗓️', name: 'Trenta giorni di fila', desc: 'Un mese di seguito, ogni giorno almeno una sessione.', kind: 'serie', target: 30, mode: 'ripeti' },
   { id: 't50', emoji: '⏳', name: 'Cinquanta ore', desc: 'Ogni cinquanta ore di focus.', kind: 'totale', target: 50, mode: 'ripeti' },

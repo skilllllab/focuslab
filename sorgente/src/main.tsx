@@ -14,7 +14,7 @@ class Guard extends React.Component<any, { err: any }> {
   static getDerivedStateFromError(err: any) { return { err }; }
   render() {
     if (this.state.err) return <div style={{ padding: 40, color: '#16181d', background: '#ece8db', minHeight: '100vh', font: '16px Inter,system-ui' }}>
-      <h2>Qualcosa non ha funzionato.</h2><p>I tuoi dati sono al sicuro. Ricarica l'app; se il problema resta, scarica una copia da qui.</p>
+      <h2>Qualcosa non ha funzionato.</h2><p>I tuoi dati sono al sicuro. Ricarica l'app. Se il problema resta, scarica una copia da qui.</p>
       <pre style={{ whiteSpace: 'pre-wrap', opacity: .8 }}>{String(this.state.err?.message || this.state.err)}</pre>
       <button onClick={() => location.reload()} style={{ padding: '10px 20px', borderRadius: 30, border: '2px solid #16181d', background: '#16181d', color: '#faf8f2', cursor: 'pointer' }}>Ricarica</button>{' '}
       <button onClick={copia} style={{ padding: '10px 20px', borderRadius: 30, border: '2px solid #16181d', background: 'none', color: '#16181d', cursor: 'pointer' }}>Scarica i miei dati</button></div>;

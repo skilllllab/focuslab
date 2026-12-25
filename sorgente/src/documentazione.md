@@ -43,7 +43,7 @@ FocusLab mette insieme tre cose:
 - **Tracker**: un diario veloce della giornata, con le voci che scegli tu.
 - **Analisi**: legge i dati delle prime due e ti mostra come va.
 
-Il giro normale è questo: scrivi le cose da fare, avvii il timer su una di quelle, e il tempo finisce da solo su attività, progetto, obiettivo, statistiche e traguardi. Non c'è niente da ricopiare e niente da salvare a mano.
+Di solito funziona così. Scrivi le cose da fare, avvii il timer su una di quelle, e il tempo finisce da solo su attività, progetto, obiettivo, statistiche e traguardi. Non devi ricopiare né salvare niente.
 
 L'app esiste in due copie uguali:
 
@@ -64,7 +64,7 @@ Al primo avvio ci sono tre passaggi:
 
 Poi parte un tutorial di tre pagine, che puoi saltare. Quello completo è in Impostazioni → «Apri la guida».
 
-Per cominciare basta una mossa: in cima alla Dashboard scrivi cosa vuoi fare adesso e premi «Inizia».
+Per cominciare, in cima alla Dashboard scrivi cosa vuoi fare adesso e premi «Inizia».
 
 ## 3. Com'è fatta la schermata
 
@@ -281,7 +281,7 @@ Per ogni abitudine vedi gli ultimi 7 giorni da spuntare, la serie, la percentual
 
 Nella finestra vedi subito emoji, nome e giorni; il resto è sotto «Altre impostazioni». Il calendario accanto a un'abitudine la mette nel Planner.
 
-**Si spunta da sola** quando il tempo di quel giorno arriva alla durata scelta, sommando più sessioni. Se non ha una durata, basta una sessione portata a termine.
+L'abitudine **si spunta da sola** quando il tempo di quel giorno arriva alla durata scelta, sommando più sessioni. Se non ha una durata, basta una sessione portata a termine.
 
 ## 9. Progetti
 
@@ -442,7 +442,7 @@ Scegli oggi, settimana, mese o un periodo qualsiasi. Trovi:
 - **Quando ti distrai**: la fascia oraria più difficile;
 - **Focus e Tracker**: il focus accanto a una voce a numeri del Tracker.
 
-Due cose che vanno insieme non sono per forza causa ed effetto.
+Se due cose capitano insieme, non è detto che una causi l'altra.
 
 ### I resoconti: settimana, mese e anno
 
@@ -486,7 +486,7 @@ Le stelle le calcola l'app in base alla difficoltà.
 
 ## 18. Punteggio focus
 
-Un voto da 0 a 100 su come hai lavorato, non solo su quanto.
+Un voto da 0 a 100 che guarda come hai lavorato, oltre a quanto.
 
 | Parte | Punti | Da cosa nasce |
 |---|---|---|
@@ -721,7 +721,7 @@ Non c'è una certificazione di un ente esterno.
 
 ### A cosa stare attenti
 
-- Chi apre l'app sul tuo dispositivo vede i dati. Puoi mettere un PIN (Impostazioni → PIN), ma è solo una porta: **non cifra i dati**, e una persona esperta può aggirarlo. Tieni attivo anche il blocco dello schermo.
+- Chi apre l'app sul tuo dispositivo vede i dati. Puoi mettere un PIN (Impostazioni → PIN), che però ferma solo i curiosi. **Non cifra i dati** e una persona esperta può aggirarlo. Tieni attivo anche il blocco dello schermo.
 - Il file di backup si legge senza password: tienilo in un posto sicuro.
 - Se cancelli i dati del browser, cancelli anche quelli di FocusLab. Fai prima un backup.
 

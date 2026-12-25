@@ -80,5 +80,5 @@ export function PinCard() {
       : p ? <><label className="f">Chiedilo di nuovo<select className="inp" value={p.dopo} onChange={e => scrivi({ ...p, dopo: +e.target.value })}><option value={0}>Solo quando riapro l'app</option><option value={1}>Se la lascio per 1 minuto</option><option value={5}>Se la lascio per 5 minuti</option><option value={15}>Se la lascio per 15 minuti</option></select></label>
         <div className="row wrap"><button className="btn w" onClick={bloccaOra}><Lock size={15} />Blocca ora</button><button className="btn" onClick={() => apri('cambia')}>Cambia PIN</button><button className="btn ghost" onClick={() => apri('togli')}>Togli PIN</button></div></>
         : <button className="btn" style={{ alignSelf: 'flex-start' }} onClick={() => apri('metti')}><KeyRound size={15} />Imposta PIN</button>}
-    <p className="dim" style={{ margin: 0 }}>Ferma chi prende in mano il tuo telefono o PC. Non cifra i dati: tieni attivo anche il blocco del dispositivo.</p></div>;
+    <p className="dim" style={{ margin: 0 }}>Serve a fermare chi prende in mano il tuo telefono o PC. I dati però non li cifra, quindi tieni attivo anche il blocco del dispositivo.</p></div>;
 }

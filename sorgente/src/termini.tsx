@@ -51,7 +51,7 @@ export const daAccettare = () => !inArtifact() && sync.sito && F.settings.cond?.
 /** per chi usava già l'app, o quando i testi cambiano */
 export function Accetta() {
   const [a, setA] = useState(false), [b, setB] = useState(false), online = !!conto();
-  return <div className="ov"><div className="modal" role="dialog" aria-label="Condizioni e privacy"><h3>Condizioni e privacy</h3><p className="mut">Prima di continuare, leggi come funziona FocusLab e cosa succede ai tuoi dati. I tuoi dati sono al loro posto.</p>
+  return <div className="ov"><div className="modal" role="dialog" aria-label="Condizioni e privacy"><h3>Condizioni e privacy</h3><p className="mut">Prima di continuare, leggi come funziona FocusLab e cosa succede ai tuoi dati. I tuoi dati sono rimasti dove erano.</p>
     <div className="stack" style={{ gap: 14 }}><Link /><Spunta v={a} set={setA}>{LETTI}</Spunta>{online && <Spunta v={b} set={setB}>{SALUTE}</Spunta>}</div>
     <div className="acts"><button className="btn ghost" onClick={() => esciSito()}>Esci dall'account</button><button className="btn w" disabled={!a || (online && !b)} onClick={() => { accetta(); if (online) segnaConsenso(VERS).catch(() => { }); }}>Continua</button></div></div></div>;
 }

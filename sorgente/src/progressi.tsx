@@ -25,7 +25,7 @@ function altri(days: string[]): Consiglio[] {
   const qs = su('qualita_sonno'); if (qs !== undefined && qs <= 5) fix('Sonno poco riposante', `${v1(qs)}/10`, 'Stanza buia e fresca, e il telefono lontano dal letto.', 5);
   ([['umore', 'Umore basso', 'Segna cosa è successo nei giorni peggiori. Se resta basso per giorni, parlane con chi ti segue.'], ['energia', 'Poca energia', 'Metti le cose difficili nell\'ora in cui stai meglio e tieni le sessioni corte.'], ['motivazione', 'Poca motivazione', 'Parti con una sola sessione breve da 15 minuti sulla cosa più piccola.']] as const)
     .forEach(([k, t, c]) => { const x = su(k); if (x !== undefined && x <= 4) fix(t, `${v1(x)}/10`, c, 6); });
-  ([['ansia', 'Ansia alta', 'Prima di iniziare, scrivi cosa ti preoccupa e una sola azione da fare. Se resta alta, parlane con chi ti segue.'], ['nervosismo', 'Nervosismo alto', 'Fai pause vere tra una sessione e l\'altra: alzati, cammina, bevi.'], ['dolore', 'Dolore frequente', 'Segna sede e momento: è utile da portare al medico.']] as const)
+  ([['ansia', 'Ansia alta', 'Prima di iniziare, scrivi cosa ti preoccupa e una sola azione da fare. Se resta alta, parlane con chi ti segue.'], ['nervosismo', 'Nervosismo alto', 'Tra una sessione e l\'altra fai pause vere. Alzati, fai due passi, bevi qualcosa.'], ['dolore', 'Dolore frequente', 'Segnati dove ti fa male e quando, così lo puoi dire al medico.']] as const)
     .forEach(([k, t, c]) => { const x = su(k); if (x !== undefined && x >= (k === 'dolore' ? 5 : 6)) fix(t, `${v1(x)}/10`, c, 6); });
   const acqua = su('acqua_litri'); if (acqua !== undefined && acqua < 1.5) fix('Bevi poco', `${v1(acqua)} litri al giorno`, 'Tieni una bottiglia sulla scrivania e finiscila entro pranzo.', 4);
   const fisica = valori('attivita_fisica_ore'); if (fisica.length >= 3 && fisica.filter(x => x > 0).length / fisica.length < .4) fix('Poco movimento', `${fisica.filter(x => x > 0).length} giorni su ${fisica.length}`, 'Venti minuti di camminata, tre volte a settimana, sono un buon inizio.', 5);
@@ -46,7 +46,7 @@ function altri(days: string[]): Consiglio[] {
   if (persi) fix('Farmaci non spuntati', `${persi} ${persi === 1 ? 'giorno' : 'giorni'}`, 'Se li hai presi, spuntali. Se li hai saltati, parlane con il medico, senza recuperare la dose per conto tuo.', 10);
   const sg = P?.segni, segni = sg ? days.filter(d => { const q = (T.days[d]?.[sg.k] || []).length; return q >= 3 || (q >= 1 && (num(T.days[d]?.sonno_ore) ?? 24) < 6); }).length : 0;
   if (sg && segni >= 2) fix(sg.t, `${segni} giorni`, sg.c, 11);
-  if (n >= 7 && compilati.length < n / 2) fix('Tracker poco compilato', `${compilati.length} giorni su ${n}`, 'Due minuti la sera: senza dati non si vede cosa ti fa stare meglio.', 4);
+  if (n >= 7 && compilati.length < n / 2) fix('Tracker poco compilato', `${compilati.length} giorni su ${n}`, 'Bastano due minuti la sera. Se non scrivi niente, non si capisce cosa ti fa stare meglio.', 4);
   // cosa cambia il focus
   ([['attivita_fisica_ore', 'Il movimento ti aiuta', (x: number) => x > 0, 'Nei giorni in cui ti muovi fai più focus. Mettine qualcuno in più nel Planner.'], ...(P?.focus || []).map(r => [r.k, r.t, (x: number) => x <= r.max, r.c])] as [string, string, (x: number) => boolean, string][]).forEach(([k, t, si, c]) => {
     const l = range(addDays(today(), -29), today()).map(d => ({ x: num(T.days[d]?.[k]), m: secOn(d) / 60 })).filter(x => x.x !== undefined), a = l.filter(x => si(x.x!)), b = l.filter(x => !si(x.x!));
@@ -58,21 +58,21 @@ function altri(days: string[]): Consiglio[] {
   const secDi = (id: string) => F.sessions.filter(s => s.taskId === id).reduce((a, s) => a + s.sec, 0);
   const per = (l: typeof F.tasks, peso: number, t: string, ora: (x: typeof F.tasks[number]) => string, c: string) => l.filter(x => !visti.has(x.id)).slice(0, 4).forEach(x => { visti.add(x.id); fix(`${t}: ${conE(x)}${x.title}`, ora(x), c, peso, 'tasks', 'Apri le attività'); });
   const todo = F.tasks.filter(t => !t.done).sort((a, b) => a.order - b.order);
-  per(todo.filter(t => t.due && t.due < oggi).sort((a, b) => a.due!.localeCompare(b.due!)), 8, 'Scaduta', x => `da ${da(x.due)} gg`, 'Falla oggi, spostale la data, oppure cancellala: lasciarla lì pesa e basta.');
+  per(todo.filter(t => t.due && t.due < oggi).sort((a, b) => a.due!.localeCompare(b.due!)), 8, 'Scaduta', x => `da ${da(x.due)} gg`, 'Falla oggi, spostale la data, oppure cancellala. Lasciata lì ti pesa soltanto.');
   per(todo.filter(t => t.priority === 'alta' && da(t.created) >= 7), 7, 'Priorità alta ferma', x => `da ${da(x.created)} gg`, 'Falle una sessione oggi, o abbassa la priorità.');
   per(todo.filter(t => t.est && secDi(t.id) / 60 > t.est * 1.2), 5, 'Oltre la stima', x => `${fmtMin(secDi(x.id) / 60)} su ${fmtMin(x.est!)}`, 'Spezzala in due pezzi più piccoli e chiudi il primo.');
   per(todo.filter(t => { const l = F.sessions.filter(s => s.taskId === t.id); return l.length && l.every(s => da(s.date) >= 4); }), 5, 'Iniziata e mollata', x => fmtMin(secDi(x.id) / 60), 'Decidi il prossimo passo, piccolo, e mettilo nel Planner.');
   per(todo.filter(t => da(t.created) >= 14 && !secDi(t.id)), 3, 'Mai iniziata', x => `da ${da(x.created)} gg`, 'Se conta, dalle una sessione breve da 15 minuti. Se no, riportala tra le Idee o cancellala.');
-  const senzaStima = todo.filter(t => !t.est).length; if (senzaStima >= 2) fix('Attività senza stima', `${senzaStima}`, 'Scrivi quanto pensi di metterci: aiuta a non riempire troppo la giornata.', 2, 'tasks', 'Apri le attività');
+  const senzaStima = todo.filter(t => !t.est).length; if (senzaStima >= 2) fix('Attività senza stima', `${senzaStima}`, 'Scrivi quanto pensi di metterci, così non ti riempi troppo la giornata.', 2, 'tasks', 'Apri le attività');
   const senzaProg = todo.filter(t => !t.projectId).length; if (F.projects.length && senzaProg >= 3) fix('Attività senza progetto', `${senzaProg}`, 'Collegale a un progetto, così vedi dove va davvero il tuo tempo.', 2, 'tasks', 'Apri le attività');
-  F.goals.filter(o => !o.doneOn && !o.deadline).slice(0, 3).forEach(o => fix(`Obiettivo senza scadenza: ${conE(o)}${o.name}`, '', 'Dagli una data: senza, è facile rimandarlo per sempre.', 2, 'goals', 'Apri gli obiettivi'));
+  F.goals.filter(o => !o.doneOn && !o.deadline).slice(0, 3).forEach(o => fix(`Obiettivo senza scadenza: ${conE(o)}${o.name}`, '', 'Dagli una data, se no è facile rimandarlo per sempre.', 2, 'goals', 'Apri gli obiettivi'));
   const aperte = F.tasks.filter(t => !t.done).length; if (aperte > 15) fix('Troppe cose aperte', `${aperte} attività`, 'Cancella o rimanda tra le Idee quello che non farai questa settimana.', 4, 'tasks', 'Apri le attività');
   const idee = (F.settings.idee || []).length; if (idee >= 6) fix('Idee in attesa', `${idee}`, 'Rileggile: scegline una da trasformare in attività e cancella quelle che non ti dicono più niente.', 2, 'ideas', 'Apri le Idee');
   const fermi = F.projects.filter(p => F.sessions.some(s => s.projectId === p.id) && !F.sessions.some(s => s.projectId === p.id && days.includes(s.date)));
   if (fermi.length) fix('Progetti fermi', `${fermi.length}`, `"${fermi[0].name}" non ha avuto tempo in questi ${n} giorni. Dagli una sessione o mettilo da parte.`, 4, 'projects', 'Apri i progetti');
   const tardi = F.sessions.filter(s => days.includes(s.date) && [23, 0, 1, 2, 3, 4].includes(new Date(s.start).getHours())).length;
   if (tardi >= 2) fix('Lavori di notte', `${tardi} sessioni`, 'Dopo le 23 il lavoro costa sonno. Sposta quelle sessioni al mattino.', 6, 'planner', 'Apri il Planner');
-  if (F.sessions.some(s => days.includes(s.date)) && !F.blocks.some(b => b.days || days.includes(b.date))) fix('Planner vuoto', '', 'Decidi la sera prima quando fare la cosa più importante: un solo blocco basta.', 4, 'planner', 'Apri il Planner');
+  if (F.sessions.some(s => days.includes(s.date)) && !F.blocks.some(b => b.days || days.includes(b.date))) fix('Planner vuoto', '', 'Decidi la sera prima quando fare la cosa più importante. Basta anche un blocco solo.', 4, 'planner', 'Apri il Planner');
   return out;
 }
 /** Quello che sta andando bene, area per area: le stesse di «Da migliorare», guardate dal lato buono. */
@@ -82,18 +82,18 @@ function buoni(days: string[]): Consiglio[] {
   const volte = (x: number, u: string, p: string) => `${x} ${x === 1 ? u : p}`;
   // abitudini, una per una
   F.habits.forEach(h => { const due = days.filter(d => habitDue(h, d)), ok = due.filter(d => h.days.includes(d)).length, serie = hStreak(h);
-    if (due.length && ok / due.length >= .7) bene(`Abitudine: ${conE(h)}${h.name}`, `${ok} su ${due.length}`, serie >= 3 ? `Serie di ${serie}: tienila viva.` : 'La stai rispettando.', 'habits', 4);
-    else if (serie >= 3) bene(`Serie in corso: ${conE(h)}${h.name}`, volte(serie, 'volta', 'volte di fila'), 'Ti stai riprendendo: non fermarti adesso.', 'habits'); });
+    if (due.length && ok / due.length >= .7) bene(`Abitudine: ${conE(h)}${h.name}`, `${ok} su ${due.length}`, serie >= 3 ? `Sei a ${serie} di fila, continua così.` : 'La stai rispettando.', 'habits', 4);
+    else if (serie >= 3) bene(`Serie in corso: ${conE(h)}${h.name}`, volte(serie, 'volta', 'volte di fila'), 'Ti stai riprendendo, vai avanti.', 'habits'); });
   // attività, progetti, obiettivi e premi
   const fatte = F.tasks.filter(t => doneDays(t).some(d => days.includes(d)));
-  fatte.slice(-5).reverse().forEach(t => { const sec = F.sessions.filter(s => s.taskId === t.id).reduce((a, s) => a + s.sec, 0); bene(`Fatta: ${conE(t)}${t.title}`, sec ? fmtMin(sec / 60) : '', t.est && sec && sec / 60 <= t.est * 1.2 ? 'E sei rimasto nei tempi che avevi stimato.' : 'Chiusa. Una in meno da pensare.', 'tasks'); });
-  const alte = fatte.filter(t => t.priority === 'alta').length; if (alte) bene('Priorità alta portate a casa', `${alte}`, 'Hai messo le cose importanti davanti a quelle comode.', 'tasks', 4);
+  fatte.slice(-5).reverse().forEach(t => { const sec = F.sessions.filter(s => s.taskId === t.id).reduce((a, s) => a + s.sec, 0); bene(`Fatta: ${conE(t)}${t.title}`, sec ? fmtMin(sec / 60) : '', t.est && sec && sec / 60 <= t.est * 1.2 ? 'E sei rimasto nei tempi che avevi stimato.' : 'Fatta, una cosa in meno a cui pensare.', 'tasks'); });
+  const alte = fatte.filter(t => t.priority === 'alta').length; if (alte) bene('Priorità alta portate a casa', `${alte}`, 'Hai fatto prima le cose importanti.', 'tasks', 4);
   const inTempo = fatte.filter(t => t.due && doneDays(t).some(d => d <= t.due!)).length; if (inTempo) bene('Scadenze rispettate', `${inTempo}`, 'Chiuse prima della data.', 'tasks', 4);
   if (!F.tasks.some(t => !t.done && t.due && t.due < today()) && F.tasks.length) bene('Niente di scaduto', '', 'Sei in pari con le scadenze.', 'tasks');
   F.projects.map(p => ({ p, sec: F.sessions.filter(s => s.projectId === p.id && days.includes(s.date)).reduce((a, s) => a + s.sec, 0) })).filter(x => x.sec > 0).sort((a, b) => b.sec - a.sec).slice(0, 4)
-    .forEach(x => bene(`Progetto che avanza: ${x.p.name}`, fmtMin(x.sec / 60), 'Gli hai dato tempo vero in questo periodo.', 'projects'));
+    .forEach(x => bene(`Progetto che avanza: ${x.p.name}`, fmtMin(x.sec / 60), 'In questo periodo ci hai lavorato.', 'projects'));
   F.goals.forEach(o => { const pr = goalProgress(o), q = o.target ? pr / o.target : 0;
-    if (o.doneOn && days.includes(o.doneOn)) bene(`Obiettivo raggiunto: ${conE(o)}${o.name}`, '', 'Segnatelo: è il momento di sceglierne un altro.', 'goals', 6);
+    if (o.doneOn && days.includes(o.doneOn)) bene(`Obiettivo raggiunto: ${conE(o)}${o.name}`, '', 'Ce l\'hai fatta, ora puoi sceglierne un altro.', 'goals', 6);
     else if (!o.doneOn && q >= .5) bene(`Oltre metà: ${conE(o)}${o.name}`, `${Math.round(Math.min(1, q) * 100)}%`, 'Il più è fatto.', 'goals'); });
   const pm = premi(days); if (pm.stelle) bene('Stelle guadagnate', `${pm.stelle} ⭐`, `Con ${volte(pm.tr.length, 'traguardo diverso', 'traguardi diversi')}.`, 'goals', 4);
   // il modo di lavorare
@@ -102,10 +102,10 @@ function buoni(days: string[]): Consiglio[] {
   const lunghe = ss.filter(s => s.completed && s.sec >= 45 * 60).length; if (lunghe >= 2) bene('Sessioni lunghe finite', `${lunghe}`, 'Riesci a restare concentrato a lungo.');
   const lisce = ss.filter(s => s.completed && !s.pauses).length; if (lisce >= 3) bene('Sessioni senza interruzioni', `${lisce}`, 'Partite e finite di filato.');
   const presto = ss.filter(s => { const h = new Date(s.start).getHours(); return h >= 5 && h < 12; }).length; if (presto >= 3) bene('Cominci al mattino', volte(presto, 'sessione', 'sessioni'), 'Metti lì la cosa più difficile.');
-  const notte = ss.filter(s => [23, 0, 1, 2, 3, 4].includes(new Date(s.start).getHours())).length; if (ss.length >= 5 && !notte) bene('Niente lavoro di notte', '', 'Il sonno ringrazia.');
+  const notte = ss.filter(s => [23, 0, 1, 2, 3, 4].includes(new Date(s.start).getHours())).length; if (ss.length >= 5 && !notte) bene('Niente lavoro di notte', '', 'Fa bene al sonno.');
   const sett = ss.length ? Math.max(...days.map(d => secOn(d))) : 0, storia = F.sessions.filter(s => !days.includes(s.date));
   if (sett && storia.length && sett > Math.max(...[...new Set(storia.map(s => s.date))].map(d => secOn(d)))) bene('Nuovo record in un giorno', fmtMin(sett / 60), 'Il tuo giorno migliore di sempre è in questo periodo.', '', 6);
-  const piani = days.filter(d => F.blocks.some(b => b.date === d && !b.days)).length; if (piani >= 3) bene('Usi il Planner', volte(piani, 'giorno', 'giorni'), 'Decidere prima quando farlo ti toglie fatica.');
+  const piani = days.filter(d => F.blocks.some(b => b.date === d && !b.days)).length; if (piani >= 3) bene('Usi il Planner', volte(piani, 'giorno', 'giorni'), 'Se decidi prima quando fare le cose, poi fai meno fatica.');
   if (F.settings.lastBackup && F.settings.lastBackup >= addDays(today(), -14)) bene('Backup aggiornato', '', 'I tuoi dati sono al sicuro.');
   // Tracker
   const val = (k: string) => days.map(d => num(T.days[d]?.[k])).filter((x): x is number => x !== undefined), su = (k: string) => { const l = val(k); return l.length >= 3 ? media(l) : undefined; };
@@ -118,7 +118,7 @@ function buoni(days: string[]): Consiglio[] {
   const del = (d: string, k: string) => T.days[d]?.['oggi_' + k] ?? T.days[addDays(d, 1)]?.[k];
   const FARMACI = farmaciPrima(); (prima()?.yn || []).map(r => [r.k, r.senza]).forEach(([k, t]) => { const l = days.map(d => del(d, k)).filter(Boolean), no = l.filter(x => x === 'no').length; if (l.length >= 3 && no === l.length) bene(t, `${no} giorni`, 'Tutti i giorni compilati.', 'tracker', 4); });
   const soliti = FARMACI.filter(f => days.filter(d => del(d, f + '_ok')).length >= 3), presi = days.filter(d => FARMACI.some(f => del(d, f + '_ok'))), pieni = presi.filter(d => soliti.every(f => !daPrendere(f, d) || del(d, f + '_ok'))).length;
-  if (soliti.length && pieni >= 3 && pieni / presi.length >= .9) bene('Farmaci spuntati con costanza', `${pieni} giorni su ${presi.length}`, 'È la base di tutto il resto.', 'tracker', 5);
+  if (soliti.length && pieni >= 3 && pieni / presi.length >= .9) bene('Farmaci spuntati con costanza', `${pieni} giorni su ${presi.length}`, 'Bene, vai avanti così.', 'tracker', 5);
   const compilati = days.filter(d => Object.keys(T.days[d] || {}).some(k => !k.startsWith('_'))).length; if (compilati >= 5 && compilati / n >= .7) bene('Compili il Tracker', `${compilati} giorni su ${n}`, 'Con questi dati i consigli diventano più precisi.', 'tracker');
   return out;
 }
@@ -134,26 +134,26 @@ export function consigli(periodo: string[]): Consiglio[] {
   const ses = Math.round((F.settings.modes[F.settings.mode]?.[0] || 25)) || 25;
   if (secP) {
     const d = Math.round((sec - secP) / secP * 100);
-    if (d >= -5) out.push({ ok: true, peso: 5 + d / 20, t: d > 5 ? 'Stai lavorando di più' : 'Ritmo stabile', ora: fmtMin(sec / 60), prima: fmtMin(secP / 60), consiglio: d > 5 ? `Sei al +${d}%. Tieni questo passo prima di alzarlo ancora.` : 'Stesse ore di prima: la costanza è la parte difficile.' });
+    if (d >= -5) out.push({ ok: true, peso: 5 + d / 20, t: d > 5 ? 'Stai lavorando di più' : 'Ritmo stabile', ora: fmtMin(sec / 60), prima: fmtMin(secP / 60), consiglio: d > 5 ? `Sei al +${d}%. Tieni questo passo prima di alzarlo ancora.` : 'Stesse ore di prima, stai tenendo il passo.' });
     else { const m = (secP - sec) / 60, k = Math.max(1, Math.ceil(m / ses)); out.push({ ok: false, peso: 9, t: 'Meno ore di focus', ora: fmtMin(sec / 60), prima: fmtMin(secP / 60), consiglio: `Per tornare al ritmo di prima mancano ${fmtMin(m)}: ${k === 1 ? 'basta una sessione' : `sono ${k} sessioni`} da ${ses} minuti. Mettine una nel Planner di domani.`, go: 'planner', btn: 'Apri il Planner' }); }
   }
   const att = days.filter(d => secOn(d)).length, attP = prev.filter(d => secOn(d)).length;
-  if (n >= 3 && att / n >= .7) out.push({ ok: true, peso: 6, t: 'Sei costante', ora: `${att} giorni su ${n}`, prima: `${attP} su ${prev.length}`, consiglio: 'Lavorare quasi ogni giorno conta più di una giornata lunghissima.' });
-  else if (n >= 4) out.push({ ok: false, peso: 8, t: 'Troppi giorni vuoti', ora: `${att} giorni su ${n}`, prima: `${attP} su ${prev.length}`, consiglio: 'Nei giorni no fai solo una sessione breve da 15 minuti: serve a non spezzare la serie.', go: 'dash', btn: 'Vai al timer' });
+  if (n >= 3 && att / n >= .7) out.push({ ok: true, peso: 6, t: 'Sei costante', ora: `${att} giorni su ${n}`, prima: `${attP} su ${prev.length}`, consiglio: 'Meglio lavorare quasi ogni giorno che fare ogni tanto una giornata lunghissima.' });
+  else if (n >= 4) out.push({ ok: false, peso: 8, t: 'Troppi giorni vuoti', ora: `${att} giorni su ${n}`, prima: `${attP} su ${prev.length}`, consiglio: 'Nei giorni no fai solo una sessione breve da 15 minuti, così la serie non si spezza.', go: 'dash', btn: 'Vai al timer' });
   const ob = days.filter(d => secOn(d) / 60 >= g).length, tipo = att ? sec / 60 / att : 0;
   if (att) ob / n >= .5 ? out.push({ ok: true, peso: 5, t: 'Raggiungi il tuo obiettivo del giorno', ora: `${ob} giorni su ${n}`, consiglio: `Centri spesso i ${fmtMin(g)} al giorno.${ob === n ? ' Puoi provare ad alzarli di mezz\'ora.' : ''}` })
     : out.push({ ok: false, peso: 6, t: 'Obiettivo del giorno lontano', ora: `${ob} giorni su ${n}`, consiglio: tipo < g * .6 ? `Quando lavori fai in media ${fmtMin(tipo)}, ma l'obiettivo è ${fmtMin(g)}. Abbassalo a ${fmtMin(Math.max(15, Math.ceil(tipo * 1.15 / 15) * 15))}, centralo, e poi rialzalo.` : `Nei giorni in cui lavori sei vicino: ti manca poco più di ${fmtMin(Math.max(5, g - tipo))}.`, go: 'settings', btn: 'Cambia obiettivo' });
   if (ss.length >= 4) {
     const fin = ss.filter(s => s.completed).length / ss.length, rotte = ss.filter(s => !s.completed), dopo = media(rotte.map(s => s.sec / 60));
     fin >= .75 ? out.push({ ok: true, peso: 5, t: 'Porti a termine le sessioni', ora: `${Math.round(fin * 100)}%`, consiglio: 'La durata che hai scelto è quella giusta per te.' })
-      : out.push({ ok: false, peso: 7, t: 'Interrompi molte sessioni', ora: `${Math.round((1 - fin) * 100)}% interrotte`, consiglio: `Le fermi in media dopo ${fmtMin(dopo)}. ${dopo < 25 ? 'Scegli la sessione breve da 15 minuti' : dopo < 50 ? 'Scegli il Pomodoro da 25 minuti' : 'Accorcia la durata del timer a quel tempo, oppure usa il Cronometro'}: finirne una corta vale più che spezzarne una lunga.`, go: 'dash', btn: 'Cambia timer' });
+      : out.push({ ok: false, peso: 7, t: 'Interrompi molte sessioni', ora: `${Math.round((1 - fin) * 100)}% interrotte`, consiglio: `Le fermi in media dopo ${fmtMin(dopo)}. ${dopo < 25 ? 'Scegli la sessione breve da 15 minuti' : dopo < 50 ? 'Scegli il Pomodoro da 25 minuti' : 'Accorcia la durata del timer a quel tempo, oppure usa il Cronometro'}. Meglio finirne una corta che lasciarne una lunga a metà.`, go: 'dash', btn: 'Cambia timer' });
     const pz = media(ss.map(s => s.pauses));
-    if (pz > 1.5) out.push({ ok: false, peso: 6, t: 'Ti fermi spesso', ora: `${pz.toFixed(1)} pause per sessione`, prima: sp.length ? media(sp.map(s => s.pauses)).toFixed(1) : undefined, consiglio: 'Quando ti viene in mente altro scrivilo come Distrazione e continua, invece di fermare il timer.', go: 'shield', btn: 'Prova Focus Shield' });
-    else out.push({ ok: true, peso: 3, t: 'Poche interruzioni', ora: `${pz.toFixed(1)} pause per sessione`, consiglio: 'Una volta partito resti sul lavoro.' });
+    if (pz > 1.5) out.push({ ok: false, peso: 6, t: 'Ti fermi spesso', ora: `${pz.toFixed(1)} pause per sessione`, prima: sp.length ? media(sp.map(s => s.pauses)).toFixed(1) : undefined, consiglio: 'Quando ti viene in mente altro scrivilo come Distrazione e continua, invece di fermare il timer.', go: 'shield', btn: 'Senza distrazioni' });
+    else out.push({ ok: true, peso: 3, t: 'Poche interruzioni', ora: `${pz.toFixed(1)} pause per sessione`, consiglio: 'Quando cominci, poi vai avanti fino in fondo.' });
   }
   const vt = ss.filter(s => s.rating), vm = media(vt.map(s => s.rating!));
-  if (vt.length >= 3) { if (vm >= 4) out.push({ ok: true, peso: 5, t: 'Concentrazione alta', ora: vm.toFixed(1) + '/5', consiglio: 'Quello che fai prima di iniziare funziona: ripetilo uguale.' });
-    else if (vm < 3) out.push({ ok: false, peso: 7, t: 'Concentrazione bassa', ora: vm.toFixed(1) + '/5', consiglio: 'Prova sessioni più corte e metti via il telefono prima di premere play.', go: 'shield', btn: 'Prova Focus Shield' }); }
+  if (vt.length >= 3) { if (vm >= 4) out.push({ ok: true, peso: 5, t: 'Concentrazione alta', ora: vm.toFixed(1) + '/5', consiglio: 'Quello che fai prima di iniziare funziona, rifallo uguale.' });
+    else if (vm < 3) out.push({ ok: false, peso: 7, t: 'Concentrazione bassa', ora: vm.toFixed(1) + '/5', consiglio: 'Prova sessioni più corte e metti via il telefono prima di premere play.', go: 'shield', btn: 'Senza distrazioni' }); }
   // in che ore rendi di più, sugli ultimi 30 giorni: serve più storia di una settimana
   const m30 = range(addDays(today(), -29), today()), s30 = F.sessions.filter(s => m30.includes(s.date));
   if (s30.length >= 8) {
@@ -164,7 +164,7 @@ export function consigli(periodo: string[]): Consiglio[] {
   const ab = F.habits.map(h => { const due = days.filter(d => habitDue(h, d)), ok = due.filter(d => h.days.includes(d)).length; return { h, due: due.length, ok }; }).filter(x => x.due);
   if (ab.length) {
     const due = ab.reduce((a, x) => a + x.due, 0), ok = ab.reduce((a, x) => a + x.ok, 0), p = ok / due;
-    if (p >= .7) out.push({ ok: true, go: 'habits', peso: 5, t: 'Abitudini rispettate', ora: `${Math.round(p * 100)}%`, consiglio: `${ok} volte su ${due}: si stanno consolidando.` });
+    if (p >= .7) out.push({ ok: true, go: 'habits', peso: 5, t: 'Abitudini rispettate', ora: `${Math.round(p * 100)}%`, consiglio: `${ok} volte su ${due}, stai prendendo il ritmo.` });
     // una voce per ogni abitudine rimasta indietro, con il consiglio adatto a quanto è indietro
     ab.filter(x => x.ok / x.due < .7 && x.due >= 2).sort((a, b) => a.ok / a.due - b.ok / b.due).forEach(x => {
       const saltati = days.filter(d => d < today() && habitDue(x.h, d) && !x.h.days.includes(d)), perG = [0, 0, 0, 0, 0, 0, 0]; saltati.forEach(d => perG[parse(d).getDay()]++);
@@ -175,13 +175,13 @@ export function consigli(periodo: string[]): Consiglio[] {
       out.push({ ok: false, peso: 5 + (1 - x.ok / x.due), t: `Abitudine: ${conE(x.h)}${x.h.name}`, ora: `${x.ok} su ${x.due}`, consiglio: c + giorno, go: 'habits', btn: 'Vedi le abitudini' });
     });
     const rotte = ab.filter(x => x.ok / x.due >= .7 && !hStreak(x.h));
-    rotte.forEach(x => out.push({ ok: false, peso: 4, t: `Serie interrotta: ${conE(x.h)}${x.h.name}`, ora: `${x.ok} su ${x.due}`, consiglio: 'Andava bene: riprendila oggi, prima che diventi la nuova normalità.', go: 'habits', btn: 'Vedi le abitudini' }));
+    rotte.forEach(x => out.push({ ok: false, peso: 4, t: `Serie interrotta: ${conE(x.h)}${x.h.name}`, ora: `${x.ok} su ${x.due}`, consiglio: 'Stava andando bene, riprendila oggi prima di perdere il ritmo.', go: 'habits', btn: 'Vedi le abitudini' }));
   }
   if (!F.habits.length) out.push({ ok: false, peso: 2, t: 'Nessuna abitudine', consiglio: 'Scegline una sola e piccola, per esempio dieci minuti di lettura.', go: 'habits', btn: 'Aggiungine una' });
   const fa = doneCountIn(days), faP = doneCountIn(prev);
   if (fa && fa >= faP) out.push({ ok: true, peso: 4, t: 'Completi le attività', ora: String(fa), prima: String(faP), consiglio: 'Continua a scriverne poche e finirle.' });
   const ea = estAccuracy(days);
-  if (ea.n >= 3) Math.abs(ea.pct) <= 20 ? out.push({ ok: true, peso: 3, t: 'Stime precise', ora: `${ea.pct >= 0 ? '+' : ''}${ea.pct}%`, consiglio: 'Sai quanto ti serve: i tuoi piani sono affidabili.' })
+  if (ea.n >= 3) Math.abs(ea.pct) <= 20 ? out.push({ ok: true, peso: 3, t: 'Stime precise', ora: `${ea.pct >= 0 ? '+' : ''}${ea.pct}%`, consiglio: 'Le tue stime ci prendono, puoi fidarti dei tuoi piani.' })
     : out.push({ ok: false, peso: 4, t: ea.pct > 0 ? 'Le cose durano più del previsto' : 'Le cose durano meno del previsto', ora: `${ea.pct > 0 ? '+' : ''}${ea.pct}%`, consiglio: ea.pct > 0 ? `Quando stimi 60 minuti, scrivine ${Math.round(60 * (1 + ea.pct / 100))}.` : 'Puoi stringere le stime e far entrare una cosa in più.', go: 'tasks', btn: 'Rivedi le stime' });
   const dh = distrHours(days);
   if (dh.n >= 3 && dh.top) out.push({ ok: false, peso: 4, t: 'Quando ti distrai', ora: `${pad(dh.top.from)}:00–${pad(dh.top.from + 4)}:00`, consiglio: 'In queste ore metti cose leggere, o usa «Senza distrazioni».', go: 'planner', btn: 'Sistema il Planner' });
@@ -214,7 +214,7 @@ export const Riquadro = ({ l, v, s, p, di }: { l: string; v: React.ReactNode; s?
   const [, c, Ic] = l.startsWith('Media') ? AMBITI[AMBITI.length - 1] : AMBITI.find(x => x[0].test(l))!, q = p === undefined || !isFinite(p) ? undefined : Math.max(0, Math.min(1, p));
   return <div className={'card riq' + (q === undefined ? ' tinta0' : '')} style={{ '--c': c, '--q': (q ?? 0) * 100 + '%' } as React.CSSProperties} data-tip={q === undefined ? undefined : `${Math.round(p! * 100)}% ${di || ''}`.trim()}>
     {!!q && <i className={'pieno' + (q === 1 ? ' tutto' : '')} />}
-    <div className="rl"><span>{l}</span><span className="ri"><Ic size={15} /></span></div><div className="mid" style={{ fontSize: String(v).length > 12 ? 17 : 24 }}>{typeof v === 'string' || typeof v === 'number' ? <Conta v={v} /> : v}</div>{s && <div className="rs">{s}</div>}</div>;
+    <div className="rl"><span>{l}</span><span className="ri"><Ic size={15} /></span></div><div className="mid" style={{ fontSize: String(v).length > 12 ? 17 : 30 }}>{typeof v === 'string' || typeof v === 'number' ? <Conta v={v} /> : v}</div>{s && <div className="rs">{s}</div>}</div>;
 };
 export const Barre = ({ righe, vuoto, pieno }: { righe: { k: string; l: string; v: number; t: string; c: string }[]; vuoto: string; pieno?: number }) => {
   const max = pieno || Math.max(1e-9, ...righe.map(r => r.v));

@@ -104,7 +104,7 @@ function SettingsPage() {
   return <div className="page"><H1 ic={Gear}>Impostazioni</H1><p className="sub">Timer, obiettivi e preferenze. Tutto si salva da solo.</p>
     <div className="due">
     <div className="stack">
-      <div className="card stack" style={{ gap: 12 }}><Tit ic={GraduationCap} c="focus">Guida</Tit><p className="mut" style={{ margin: 0 }}>Il giro delle funzioni e i consigli per usarle bene.</p>
+      <div className="card stack" style={{ gap: 12 }}><Tit ic={GraduationCap} c="focus">Guida</Tit><p className="mut" style={{ margin: 0 }}>Come funziona tutto, con qualche consiglio per usarlo bene.</p>
         <div className="row wrap"><button className="btn w" onClick={() => setGuida('tutorial')}><GraduationCap size={16} />Apri la guida</button><button className="btn" onClick={() => setGuida('doc')}><BookMarked size={16} />Documentazione</button></div>{guida && <Guida da={guida} onClose={() => setGuida(null)} />}</div>
       <div className="card stack" style={{ gap: 14 }}><Tit ic={UserRound} c="abitudini">Tu</Tit>
         <TemaScelta /><ColoriScelta />
@@ -113,7 +113,7 @@ function SettingsPage() {
         <label className="f">Nome<input className="inp" value={st.name} onChange={e => S({ name: e.target.value })} /></label>
         <label className="f">Obiettivo di focus al giorno (minuti)<input className="inp" type="number" min="10" step="10" value={st.goalMin} onChange={e => S({ goalMin: Math.max(10, +e.target.value || 120) })} /></label>
         <label className="f">Siti e fonti di distrazione da evitare (uno per riga)<textarea className="inp" rows={4} value={sites} onChange={e => setSites(e.target.value)} onBlur={() => S({ sites: sites.split(/\n|,/).map(x => x.trim()).filter(Boolean) })} placeholder={'instagram.com\nYouTube\ntelefono'} /></label>
-        <p className="dim" style={{ margin: 0 }}>«Senza distrazioni» te li ricorda all'inizio. Bloccare davvero altri siti o app non è possibile da qui.</p></div>
+        <p className="dim" style={{ margin: 0 }}>«Senza distrazioni» te li ricorda all'inizio. Da qui però non si possono bloccare altri siti o app.</p></div>
       <div className="card stack" style={{ gap: 10 }}><Tit ic={TimerI} c="obiettivi">Timer</Tit>
         <div className="row dim" style={{ fontSize: 13 }}><span className="grow">Modalità</span><span style={{ width: 90 }}>Lavoro (min)</span><span style={{ width: 90 }}>Pausa (min)</span></div>
         {Object.entries(MODES).map(([k, v]) => <div key={k} className="row" style={{ flexWrap: 'nowrap' }}><span className="grow">{v.l}</span>
@@ -221,8 +221,8 @@ function KeysModal({ onClose }: { onClose: () => void }) {
 /* ---------- timer lasciato avviato con l'app chiusa ---------- */
 function Recover({ onClose }: { onClose: () => void }) {
   const st = stale!;
-  return <Modal title="Avevi lasciato un timer avviato" sub={`L'app si è chiusa mentre una sessione era in corso${st.name ? ' su "' + st.name + '"' : ''}. Non ho salvato niente da solo: decidi tu.`} onClose={onClose}>
-    <p className="mut" style={{ margin: '10px 0 0' }}>Il tempo contato fino alla fine della sessione è <b>{fmtMin(st.sec / 60)}</b>. Se eri davvero al lavoro tienilo, altrimenti scartalo: le statistiche devono dire la verità.</p>
+  return <Modal title="Avevi lasciato un timer avviato" sub={`L'app si è chiusa mentre una sessione era in corso${st.name ? ' su "' + st.name + '"' : ''}. Non ho salvato niente, scegli tu cosa fare.`} onClose={onClose}>
+    <p className="mut" style={{ margin: '10px 0 0' }}>Il tempo contato fino alla fine della sessione è <b>{fmtMin(st.sec / 60)}</b>. Se stavi davvero lavorando tienilo. Se no scartalo, così le statistiche restano giuste.</p>
     <div className="acts"><button className="btn ghost" onClick={() => { tReset(); onClose(); toast('Scartata'); }}>Scarta</button>
       <button className="btn w" onClick={() => { tFinish(false); onClose(); toast('Sessione salvata'); }}>Salva {fmtMin(st.sec / 60)}</button></div>
   </Modal>;
@@ -288,6 +288,21 @@ export default function App() {
   }, []);
   const setMode = (m: string) => { setModeS(m); try { localStorage.setItem('fl-mode', m); } catch (e) { } };
   const go = (p: string) => { if (p === 'shield') { setSolo(false); setShield(true); return; } if (p === 'solo') { setSolo(true); return; } if (p === 'tracker' || p === 'analytics') { setMode(p); return; } setMode('focus'); setPage(p); try { localStorage.setItem('fl-page', p); } catch (e) { } document.querySelector('.content')?.scrollTo({ top: 0 }); };
+  // Il tasto Indietro del telefono torna alla pagina prima invece di chiudere l'app
+  const ora = useRef<[string, string]>([mode, page]), pila = useRef<[string, string][]>([]), torno = useRef(false), base = useRef(history.state?.passo || 0);
+  useEffect(() => {
+    const [m, p] = ora.current; if (m === mode && p === page) return; ora.current = [mode, page];
+    if (torno.current) { torno.current = false; return; }
+    pila.current.push([m, p]); try { history.pushState({ passo: base.current + pila.current.length }, ''); } catch (e) { pila.current.pop(); }
+  }, [mode, page]);
+  useEffect(() => {
+    const f = (e: PopStateEvent) => {
+      const l = pila.current, n = (e.state?.passo || 0) - base.current; if (n >= l.length) return;
+      const v = l[Math.max(0, n)] || ['focus', 'dash']; l.length = Math.max(0, n); if (v[0] === ora.current[0] && v[1] === ora.current[1]) return;
+      torno.current = true; setMode(v[0]); setPage(v[1]); try { localStorage.setItem('fl-page', v[1]); } catch (e) { }
+    };
+    addEventListener('popstate', f); return () => removeEventListener('popstate', f);
+  }, []);
   nav.go = go; nav.obs = setObs; nav.pers = setPers; nav.acc = () => setAcc(true);
   useEffect(() => {
     // finché i dati non sono arrivati dal cloud non annuncio niente: quello già completato si segna in silenzio

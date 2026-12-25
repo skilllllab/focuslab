@@ -25,9 +25,9 @@ export function ChiudiGiornata({ onClose }: { onClose: () => void }) {
   const [tre, setTre] = useState<string[]>(() => F.settings.tre?.d === dom ? F.settings.tre.ids.filter(i => F.tasks.some(t => t.id === i && !t.done)) : []);
   const plan = plannedOn(g), resti = raggruppa(s.tasks.filter(t => !t.done && (isToday(t, g) || plan.has(t.id)))), altre = raggruppa(s.tasks.filter(t => !t.done && !resti.includes(t)));
   const scelte = tre.map(i => s.tasks.find(t => t.id === i)).filter(Boolean) as Task[];
-  const stella = (id: string) => { if (tre.includes(id)) return setTre(tre.filter(x => x !== id)); if (tre.length >= 3) return toast('Tre bastano: togline una prima'); setTre([...tre, id]); setVia(via.filter(x => x !== id)); };
+  const stella = (id: string) => { if (tre.includes(id)) return setTre(tre.filter(x => x !== id)); if (tre.length >= 3) return toast('Tre bastano, prima togline una'); setTre([...tre, id]); setVia(via.filter(x => x !== id)); };
   const crea = () => {
-    if (!nuova.trim()) return toast('Scrivi prima il nome dell\'attività'); if (tre.length >= 3) return toast('Tre bastano: togline una prima');
+    if (!nuova.trim()) return toast('Scrivi prima il nome dell\'attività'); if (tre.length >= 3) return toast('Tre bastano, prima togline una');
     const id = uid(); upd('tasks', ts => [...ts, { id, priority: 'media' as Prio, done: false, order: Math.max(0, ...ts.map(t => t.order)) + 1, created: today(), ...campiDi(leggi(nuova)), today: dom } as Task]); setTre([...tre, id]); setNuova('');
   };
   const chiudi = () => {
@@ -43,7 +43,7 @@ export function ChiudiGiornata({ onClose }: { onClose: () => void }) {
       <div><b>Rimaste da oggi{resti.length ? ` (${resti.length})` : ''}</b>
         {resti.length ? resti.map(t => riga(t, <div className="seg" style={{ flex: "none" }}><button className={via.includes(t.id) ? '' : 'on'} onClick={() => setVia(via.filter(x => x !== t.id))}>Domani</button><button className={via.includes(t.id) ? 'on' : ''} onClick={() => { setVia([...via, t.id]); setTre(tre.filter(x => x !== t.id)); }}>Più avanti</button></div>))
           : <p className="dim" style={{ margin: '4px 0 0' }}>Niente in sospeso.</p>}
-        {resti.some(t => t.due && t.due <= g) && <p className="dim" style={{ margin: '6px 0 0' }}>Le scadenze restano quelle: un'attività scaduta continua a comparire anche con «Più avanti».</p>}</div>
+        {resti.some(t => t.due && t.due <= g) && <p className="dim" style={{ margin: '6px 0 0' }}>Le scadenze non cambiano, quindi un'attività scaduta si vede ancora anche se scegli «Più avanti».</p>}</div>
       <div><b>Le tre cose di domani ({scelte.length}/3)</b>
         {scelte.length ? <ol style={{ margin: '6px 0 10px', paddingLeft: 22 }}>{scelte.map(t => <li key={t.id}>{conE(t)}{t.title} <button className="lnk" onClick={() => stella(t.id)}>togli</button></li>)}</ol> : <p className="dim" style={{ margin: '4px 0 10px' }}>Tocca la stella qui sopra, oppure scegline una qui sotto.</p>}
         {tre.length < 3 && <div className="stack" style={{ gap: 8 }}>{altre.some(t => !tre.includes(t.id)) && <select className="inp" value="" aria-label="Scegli tra le altre attività" onChange={e => e.target.value && stella(e.target.value)}><option value="">Scegli tra le altre attività…</option>{altre.filter(t => !tre.includes(t.id)).map(t => <option key={t.id} value={t.id}>{conE(t)}{t.title.slice(0, 60)}</option>)}</select>}

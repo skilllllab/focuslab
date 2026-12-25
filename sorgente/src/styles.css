@@ -800,3 +800,21 @@ body{font-size:15px}h1{letter-spacing:-.5px}
   .page>.stack:first-child>.row:first-child>.grow:has(>h1){flex:1 1 100%}
 }
 @media (max-width:360px){.scale:has(>:nth-child(8)){grid-template-columns:repeat(5,minmax(0,1fr))!important}.top .tr{gap:3px}.tr.corre>div:has(>.chipbtn[aria-label="Cambia tema"]){display:none}.adesso{padding:12px;gap:9px}.adesso .btn{padding:0 11px}.hero .cb.main{min-width:160px;padding:0 18px}}
+
+/* ===== 25/12: numeri grandi, colori più pieni, niente testi schiacciati ===== */
+.content{overflow-x:hidden}
+.sp-t b{font-size:34px;letter-spacing:-1px;line-height:1.1}
+.riq>.pieno{background:color-mix(in srgb,var(--c) 38%,var(--card))}
+.riq .mid{font-size:30px}
+/* il primo numero è il principale: tutta la riga */
+:is(.kpi,.g4)>.riq:first-child{grid-column:1/-1}
+:is(.kpi,.g4)>.riq:first-child .mid{font-size:46px!important;letter-spacing:-1.5px;line-height:1.15}
+/* «Salva»: il nome del file non si stringe, i tasti vanno sotto */
+.modal .card>.row>.grow{flex:1 1 220px;overflow-wrap:anywhere}
+/* nota: la data su una riga sua, sopra i tasti */
+.card textarea[aria-label=Nota]~.row>.dim{flex-basis:100%}
+@media (max-width:520px){
+  .row:has(>.nidea){flex-wrap:wrap!important}.row>.nidea{flex:1 1 150px;width:auto}.nidea~.btn{flex:1 1 100%}
+  /* Personalizza: il nome della voce si legge intero */
+  .mgr :has(>.inp:not(.mgt)){flex-wrap:wrap}.mgr .inp:not(.mgt){flex:1 1 calc(100% - 40px);width:auto}
+}

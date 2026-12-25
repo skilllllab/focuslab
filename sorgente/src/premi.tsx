@@ -89,7 +89,7 @@ export function BadgesPage() {
         <span className="dim">{lv.next ? `Mancano ${lv.next.da - st} stelle per ${lv.next.n}` : 'Sei al livello più alto'}</span></div></div>
       <div className="livelli">{LIVELLI.map((x, i) => <span key={x.n} className={i > lv.i ? 'no' : ''} data-tip={`${x.da} stelle`}><Medaglia size={30} c={i > lv.i ? 'var(--bg2)' : x.c} /><small>{x.n}</small></span>)}</div>
     </div>
-    {([['giorno', 'Ogni giorno', 'Ripartono ogni mattina.'], ['ripeti', 'Ripartono da soli', 'Appena li completi ricominciano da zero, e contano quante volte li hai fatti.'], ['una', 'Una volta sola', 'I più grandi: una volta conquistati restano tuoi.']] as [BadgeMode, string, string][]).map(([m, t, sub]) => {
+    {([['giorno', 'Ogni giorno', 'Ripartono ogni mattina.'], ['ripeti', 'Ripartono da soli', 'Appena li completi ricominciano da zero, e contano quante volte li hai fatti.'], ['una', 'Una volta sola', 'I più grandi. Una volta conquistati restano tuoi.']] as [BadgeMode, string, string][]).map(([m, t, sub]) => {
       const g = l.filter(b => b.mode === m); return g.length ? <section key={m} style={{ marginBottom: 24 }}><h2>{t}</h2><p className="dim" style={{ margin: '2px 0 10px' }}>{sub}</p>
         <div className="g3">{g.map(b => <BadgeCard key={b.id} b={b} onEdit={() => setEd((s.settings.myBadges || []).find(x => x.id === b.mine) || null)} />)}</div></section> : null; })}
     {ed !== 0 && <MyBadgeEditor b={ed || undefined} onClose={() => setEd(0)} />}

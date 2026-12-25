@@ -99,7 +99,7 @@ export function SoundsPanel() {
   return <div className="stack" style={{ gap: 10, maxHeight: '65vh', overflowY: 'auto', paddingRight: 6, paddingBottom: 4 }}>{Object.entries(SOUNDS).map(([k, l]) => <div key={k} className="row" style={{ flexWrap: 'nowrap' }}>
     <button className={'btn sm' + (isPlaying(k) ? ' w' : '')} style={{ width: 190, flex: 'none', justifyContent: 'flex-start', whiteSpace: 'nowrap' }} onClick={() => toggleSound(k)} aria-pressed={isPlaying(k)}>{isPlaying(k) ? <Pause size={14} /> : <Play size={14} />}{l}</button>
     <input type="range" min="0" max="1" step="0.05" value={soundVol[k] ?? .5} onChange={e => setVol(k, +e.target.value)} aria-label={'Volume ' + l} className="grow" style={{ minWidth: 0 }} />
-  </div>)}<p className="dim" style={{ margin: 0 }}>Suoni generati dall'app: funzionano anche senza internet. Puoi mescolarli.</p></div>;
+  </div>)}<p className="dim" style={{ margin: 0 }}>Li crea l'app, quindi funzionano anche senza internet. Puoi accenderne più di uno.</p></div>;
 }
 
 /** un numero di minuti con − e +: si può anche scrivere */
@@ -414,7 +414,7 @@ export function PrioFilter() {
   return <div className="seg mini" aria-label="Filtra per priorita">
     {(['alta', 'media', 'bassa'] as Prio[]).map(p => <button key={p} className={f.includes(p) ? 'on' : ''}
       style={f.includes(p) ? { background: PRIO[p], color: 'var(--dark)' } : { color: PRIO[p] }}
-      data-tip={'Solo priorita ' + p} aria-pressed={f.includes(p)} onClick={() => prioToggle(p)}>{p[0].toUpperCase()}</button>)}
+      data-tip={'Solo priorità ' + p} aria-pressed={f.includes(p)} onClick={() => prioToggle(p)}>{p[0].toUpperCase()}</button>)}
   </div>;
 }
 /** progetto da cui arrivi: Attività si apre già filtrata su quello */
@@ -489,7 +489,7 @@ export function ProjectsPage() {
       <div className="row dim"><button className="lnk" style={{ fontWeight: 600 }} aria-label={'Attività di ' + p.name} onClick={() => { daProg = p.id; nav.go('tasks'); }}>{n} attività da fare</button><span>·</span><span>{pc}% completate</span>{p.deadline && <><span>·</span><span>entro {dayLabel(p.deadline, { day: 'numeric', month: 'short' })}</span></>}</div>
     </div>; };
   return <div className="page">
-    <div className="row"><div className="grow"><Tit1 ic={FolderKanban}>Progetti</Tit1><p className="sub">Ore dedicate (dalle sessioni) e completamento (dalle attività), per ogni progetto.</p></div><button className="btn w" onClick={() => setEd(null)}><Plus size={16} />Nuovo progetto</button></div>
+    <div className="row"><div className="grow"><Tit1 ic={FolderKanban}>Progetti</Tit1><p className="sub">Per ogni progetto vedi quante ore ci hai messo e quante attività hai finito.</p></div><button className="btn w" onClick={() => setEd(null)}><Plus size={16} />Nuovo progetto</button></div>
     {live.length ? <div className="g3">{live.map(card)}</div>
       : <div className="card"><p className="empty">{arch.length ? 'Nessun progetto attivo: li hai archiviati tutti.' : 'Nessun progetto. Creane uno per vedere quante ore ci dedichi (es. Il mio sito, Esame di storia).'}</p></div>}
     {arch.length > 0 && <div style={{ marginTop: 20 }}>
@@ -527,7 +527,7 @@ function AvvisiModal({ onClose }: { onClose: () => void }) {
     <AvvisiPlanner /><label className="row" style={{ gap: 8 }}><input type="checkbox" checked={suonaAvvisi()} onChange={e => { const on = e.target.checked; upd('settings', x => ({ ...x, avvSuono: on })); }} />Suono delle notifiche</label>
     <p className="dim" style={{ margin: 0 }}>Valgono per tutti i blocchi. Aprendo un blocco puoi dargli avvisi diversi. Arrivano se FocusLab è aperto, anche in secondo piano.</p>
     {st !== 'granted' && <p className="dim" style={{ margin: 0 }}>{st === 'denied' ? 'Le notifiche sono bloccate dal browser: sbloccale dalle impostazioni del sito, accanto all\'indirizzo.' : st === 'default' ? 'Le notifiche del browser non sono ancora attive: premi «Prova una notifica» e consenti.' : 'Qui il browser non permette le notifiche: resta il suono.'}</p>}
-    </div><div className="acts"><button className="btn ghost" onClick={async () => { await chiediNotifiche(); chimeAvviso(); notify('Prova: gli avvisi del Planner arrivano così.', true); }}>Prova una notifica</button><button className="btn w" onClick={onClose}>Fatto</button></div></Modal>;
+    </div><div className="acts"><button className="btn ghost" onClick={async () => { await chiediNotifiche(); chimeAvviso(); notify('È una prova. Gli avvisi del Planner arrivano così.', true); }}>Prova una notifica</button><button className="btn w" onClick={onClose}>Fatto</button></div></Modal>;
 }
 const blkPrio = (b: Block): Prio | undefined => b.prio || F.tasks.find(t => t.id === b.taskId)?.priority;
 function BlockEditor({ b, onClose }: { b: Partial<Block>; onClose: () => void }) {
@@ -826,7 +826,7 @@ export function HabitsPage() {
             </div>{sett && <div className="row" style={{ gap: 8, flexWrap: 'nowrap', marginTop: 6 }}><div className="bar" style={{ flex: 1 }}><i style={{ width: sett.pct + '%', background: 'var(--olive)' }} /></div><span className="dim" style={{ fontSize: 12, whiteSpace: 'nowrap' }}>{sett.ok ? '✓ ' : ''}questa settimana {sett.txt}</span></div>}
             {ap === h.id && <HabitStorico h={h} />}</div>
           </React.Fragment>; })}
-      </div> : <p className="empty">Nessuna abitudine. Aggiungine una o due: poche, ma ogni giorno.</p>}
+      </div> : <p className="empty">Ancora nessuna abitudine. Comincia con una o due, da fare tutti i giorni.</p>}
     </div>
     {edit && <HabitEditor h={edit} onClose={() => setEdit(null)} />}
     {pia && <NelPlanner b={{ title: conE(pia) + pia.name, desc: pia.desc, taskId: pia.taskId, projectId: progettoDi(pia), prio: pia.priority }} dur={pia.min || 30} giorni={pia.schedule?.length ? pia.schedule : [0, 1, 2, 3, 4, 5, 6]} onClose={() => setPia(null)} />}
@@ -851,7 +851,7 @@ function LinkSel({ value, onChange }: { value: GoalLink[]; onChange: (v: GoalLin
 function GoalEditor({ g, onClose }: { g?: Goal; onClose: () => void }) {
   const [d, setD] = useState<Partial<Goal>>(g ? { ...g, links: goalLinks(g) } : { kind: 'ore', target: 100, created: today(), links: [] }), [prova, setProva] = useState(false), box = React.useRef<HTMLDivElement>(null);
   /* cosa manca: si legge accanto al campo dopo il primo «Salva», e sparisce appena lo sistemi */
-  const err = { nome: !d.name?.trim() && 'Dai un nome all\'obiettivo.', link: d.kind === 'ore' && !d.links?.length && 'Non posso ancora salvare: scegli qui almeno una cosa. Senza, le ore non avanzano mai. Se non sai cosa scegliere, prendi «Tutto il focus».', meta: !(d.target! > 0) && 'Scrivi un numero più grande di zero.' };
+  const err = { nome: !d.name?.trim() && 'Dai un nome all\'obiettivo.', link: d.kind === 'ore' && !d.links?.length && 'Prima di salvare scegli almeno una cosa qui, se no le ore non avanzano mai. Se non sai cosa scegliere, prendi «Tutto il focus».', meta: !(d.target! > 0) && 'Scrivi un numero più grande di zero.' };
   const Err = (k: keyof typeof err) => prova && err[k] ? <span className="errore" role="alert">{err[k]}</span> : null;
   const save = () => {
     if (err.nome || err.link || err.meta) { setProva(true); setTimeout(() => { const e = box.current?.querySelector<HTMLElement>('.errore'); e?.scrollIntoView({ block: 'center' }); e?.closest('.f')?.querySelector<HTMLElement>('input,select')?.focus({ preventScroll: true }); }); return; }
@@ -878,7 +878,7 @@ function GoalEditor({ g, onClose }: { g?: Goal; onClose: () => void }) {
 export function GoalsPage() {
   const s = useStore(); const [ed, setEd] = useState<Goal | null | 0>(0), [open, setOpen] = useState<Goal | null>(null);
   return <div className="page">
-    <div className="row"><div className="grow"><Tit1 ic={Target}>Obiettivi</Tit1><p className="sub">Dove vuoi arrivare. Quelli a ore avanzano solo col timer sulle cose collegate.</p></div><button className="btn w" onClick={() => setEd(null)}><Plus size={16} />Nuovo obiettivo</button></div>
+    <div className="row"><div className="grow"><Tit1 ic={Target}>Obiettivi</Tit1><p className="sub">Le cose a cui vuoi arrivare. Quelli contati in ore vanno avanti solo col timer sulle cose collegate.</p></div><button className="btn w" onClick={() => setEd(null)}><Plus size={16} />Nuovo obiettivo</button></div>
     {s.goals.length ? <div className="g3">{s.goals.map(g => { const pr = goalProgress(g), pc = Math.min(100, pr / g.target * 100), left = g.deadline ? Math.ceil((+parse(g.deadline) - +parse(today())) / 864e5) : null;
       const unit = g.kind === 'ore' ? 'h' : g.kind === 'attivita' ? ' attività' : ' ' + (g.unit || ''), per = left && left > 0 && pr < g.target ? (g.target - pr) / left : 0;
       const lk = goalLinks(g), oggiS = g.kind === 'ore' ? goalSessions(g).filter(x => x.date === today()).reduce((a, x) => a + x.sec, 0) : 0;
@@ -892,7 +892,7 @@ export function GoalsPage() {
         {g.kind === 'manuale' && <div className="row"><button className="ib" aria-label="Meno uno" onClick={() => upd('goals', gs => gs.map(x => x.id === g.id ? { ...x, count: Math.max(0, (x.count || 0) - 1) } : x))}><Minus size={16} /></button><button className="btn sm" onClick={() => { upd('goals', gs => gs.map(x => x.id === g.id ? { ...x, count: (x.count || 0) + 1 } : x)); toast('+1 ' + (g.unit || '')); }}><Plus size={14} />Aggiungi 1</button></div>}
         {g.kind === 'attivita' && <button className="btn sm" onClick={() => setOpen(g)}><ListChecks size={14} />Attività collegate ({s.tasks.filter(t => t.goalId === g.id).length})</button>}
       </div>; })}</div>
-      : <div className="card"><p className="empty">Nessun obiettivo. Esempi: "Studiare 100 ore", "Leggere 20 libri", "Pubblicare l'app".</p></div>}
+      : <div className="card"><p className="empty">Ancora nessun obiettivo. Per esempio "Studiare 100 ore", "Leggere 20 libri" o "Pubblicare l'app".</p></div>}
     {ed !== 0 && <GoalEditor g={ed || undefined} onClose={() => setEd(0)} />}
     {open && <Modal wide title={conE(open) + open.name} onClose={() => setOpen(null)}><div style={{ marginTop: 10 }}><QuickAdd defaults={{ goalId: open.id, today: undefined }} placeholder="Aggiungi un'attività per questo obiettivo" /><TaskList tasks={s.tasks.filter(t => t.goalId === open.id).sort(sortTasks)} empty="Nessuna attività collegata." /></div></Modal>}
   </div>;
@@ -911,7 +911,7 @@ function NoteCard({ n }: any) {
     {(te || ttl) && <input className="inp" autoFocus={te && !ttl} style={{ background: 'transparent', border: 0, padding: 4, fontWeight: 700, fontSize: 16 }} value={ttl} placeholder="Titolo…" aria-label="Titolo nota" onChange={e => setTtl(e.target.value)} onBlur={() => { setTe(false); upd('notes', ns => ns.map(x => x.id === n.id ? { ...x, title: ttl.trim() } : x)); }} />}
     <textarea className="inp" style={{ background: 'transparent', border: 0, minHeight: 110, padding: 4 }} value={txt} onChange={e => setTxt(e.target.value)} placeholder="Scrivi…" aria-label="Nota" />
     <div className="row"><span className="dim grow">{dayLabel(ymd(new Date(n.updated)), { day: 'numeric', month: 'short' })} {hm(n.updated)}</span>
-      <button className={'ib'} data-tip={n.pinned ? 'Togli da in alto' : 'Fissa in alto'} aria-label="Fissa" style={n.pinned ? { color: 'var(--dark)', background: 'var(--ink)', borderColor: 'var(--ink)' } : undefined} onClick={() => upd('notes', ns => ns.map(x => x.id === n.id ? { ...x, pinned: !x.pinned } : x))}><Pin size={15} /></button>
+      <button className={'ib'} data-tip={n.pinned ? 'Non tenerla più in alto' : 'Fissa in alto'} aria-label="Fissa" style={n.pinned ? { color: 'var(--dark)', background: 'var(--ink)', borderColor: 'var(--ink)' } : undefined} onClick={() => upd('notes', ns => ns.map(x => x.id === n.id ? { ...x, pinned: !x.pinned } : x))}><Pin size={15} /></button>
       <button className="ib" data-tip="Aggiungi titolo" aria-label="Aggiungi titolo" onClick={() => setTe(true)}><Type size={15} /></button>
       <button className="ib" data-tip="Salva come documento di testo" aria-label="Salva come documento di testo" disabled={!txt.trim()} onClick={async () => { const t = (ttl || txt.trim().split('\n')[0] || 'Nota').replace(/[\\/:*?"<>|#^\[\]]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60) || 'Nota'; toast(await salvaFile(t + '.docx', docx((ttl ? '# ' + ttl + '\n\n' : '') + txt)) ? 'Documento salvato' : 'Non salvato'); }}><Save size={15} /></button>
       <a className="ib" data-tip="Apri in Obsidian" aria-label="Apri in Obsidian" href={noteObs(n, txt, ttl)} target="_blank" rel="noopener" style={{ textDecoration: 'none' }}><BookOpen size={15} /></a>
@@ -943,7 +943,7 @@ export function IdeasPage() {
     salva(l => l.filter(x => x.id !== i.id)); if (!quando) toast('Ora è un\'attività: la trovi in «Da fare»');
   };
   return <div className="page">
-    <Tit1 ic={Lightbulb}>Idee</Tit1><p className="sub">Le cose che vorresti fare. Non sono ancora attività: lo diventano quando premi «+».</p>
+    <Tit1 ic={Lightbulb}>Idee</Tit1><p className="sub">Le cose che vorresti fare. Diventano attività quando premi «+».</p>
     <div className="card" style={{ marginBottom: 16 }}>
       <div className="row" style={{ flexWrap: 'nowrap', marginBottom: 12 }}><EmojiInp value={em} onChange={setEm} /><input className="inp nidea" autoFocus value={v} onChange={e => setV(e.target.value)} onKeyDown={e => e.key === 'Enter' && add()} placeholder="Cosa ti è venuto in mente di fare?" aria-label="Nuova idea" /><button className="btn w" onClick={add}><Plus size={16} />Aggiungi</button></div>
       <textarea className="inp" rows={2} style={{ marginBottom: 8 }} value={de} onChange={e => setDe(e.target.value)} placeholder="Descrizione (facoltativa)" aria-label="Descrizione della nuova idea" />
@@ -967,7 +967,7 @@ export function NotesPage() {
   const addD = () => { if (!d.trim()) return manca('Scrivi prima cosa ti ha distratto', '.ndistr'); upd('distr', x => [{ id: uid(), text: d.trim(), date: today(), ts: Date.now() }, ...x]); setD(''); };
   const openD = s.distr.filter(x => !x.done), doneD = s.distr.filter(x => x.done);
   return <div className="page">
-    <div className="row" style={{ marginBottom: 18 }}><div className="grow"><Tit1 ic={StickyNote}>Note</Tit1><p className="sub" style={{ margin: 0 }}>{tab === 'note' ? 'Pensieri, idee e promemoria. Si salvano da sole.' : 'Il parcheggio delle distrazioni: annota e torna al lavoro, le riprendi dopo.'}</p></div>
+    <div className="row" style={{ marginBottom: 18 }}><div className="grow"><Tit1 ic={StickyNote}>Note</Tit1><p className="sub" style={{ margin: 0 }}>{tab === 'note' ? 'Pensieri, idee e promemoria. Si salvano da soli.' : 'Le distrazioni che ti sei segnato mentre lavoravi, da guardare con calma.'}</p></div>
       <div className="seg"><button className={tab === 'note' ? 'on' : ''} onClick={() => setTab('note')}>Note</button><button className={tab === 'd' ? 'on' : ''} onClick={() => setTab('d')}>Distrazioni{openD.length ? ` (${openD.length})` : ''}</button></div></div>
     {tab === 'note' ? <>
       <div className="row" style={{ marginBottom: 16 }}><input className="inp" style={{ maxWidth: 300 }} aria-label="Cerca nelle note" placeholder="Cerca nelle note…" value={q} onChange={e => setQ(e.target.value)} /><button className="btn w" style={{ marginLeft: 'auto' }} onClick={() => upd('notes', ns => [{ id: uid(), text: '', updated: Date.now() }, ...ns])}><Plus size={16} />Nuova nota</button></div>
@@ -1056,7 +1056,7 @@ export function AnalyticsPage() {
   const prima = (x: number) => x ? <p className="dim" style={{ margin: 0 }}>Nel periodo precedente: {fmtMin(x / 60)}.</p> : null;
   const ea = useMemo(() => estAccuracy(days), [days, s]), dh = useMemo(() => distrHours(days), [days, s]);
   return <div className="page">
-    <div className="row" style={{ marginBottom: 18 }}><div className="grow"><Tit1 ic={BarChart3}>Analisi</Tit1><p className="sub" style={{ margin: 0 }}>Come stai usando il tuo tempo, e se migliori.</p></div>
+    <div className="row" style={{ marginBottom: 18 }}><div className="grow"><Tit1 ic={BarChart3}>Analisi</Tit1><p className="sub" style={{ margin: 0 }}>Come usi il tuo tempo e se stai migliorando.</p></div>
       <div className="seg"><button className={tab === 'analisi' ? 'on' : ''} onClick={() => setTab('analisi')}>Statistiche</button><button className={tab === 'wr' ? 'on' : ''} onClick={() => setTab('wr')}>Resoconto settimana</button><button className={tab === 'mr' ? 'on' : ''} onClick={() => setTab('mr')}>Mese</button><button className={tab === 'yr' ? 'on' : ''} onClick={() => setTab('yr')}>Anno</button></div></div>
     {tab === 'analisi' ? <>
       <div className="row" style={{ marginBottom: 16 }}><div className="seg">{['oggi', 'settimana', 'mese', 'periodo'].map(p => <button key={p} className={per === p ? 'on' : ''} onClick={() => { setPer(p); setAnchor(today()); }}>{cap(p)}</button>)}</div>
@@ -1113,7 +1113,7 @@ export function AnalyticsPage() {
         </div>)}</div> : <p className="empty">Nessuna attività o sessione in questo periodo.</p>}</div>
 
       <h3 className="gruppo">Come hai lavorato</h3>
-      {sc.parts && <div className="card" style={{ marginBottom: 16 }}><div className="ch"><Gauge size={18} /><h2>Da cosa nasce il tuo punteggio focus</h2><span className="r">{sc.total}/100</span></div>
+      {sc.parts && <div className="card" style={{ marginBottom: 16 }}><div className="ch"><Gauge size={18} /><h2>Come si calcola il tuo punteggio focus</h2><span className="r">{sc.total}/100</span></div>
         <div className="g4" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(170px,1fr))', alignItems: 'end' }}>{[['Concentrazione (tuo voto)', sc.parts.quality, 20], ['Sessioni completate', sc.parts.completion, 25], ['Poche interruzioni', sc.parts.interr, 15], ['Obiettivo ore', sc.parts.goal, 30], ['Costanza 7 giorni', sc.parts.consistency, 10]].map(([l, v, w]: any) =>
           <div key={l}><div className="row" style={{ justifyContent: 'space-between' }}><span className="mut" style={{ fontSize: 14 }}>{l}</span><b style={{ fontWeight: 500 }}>{Math.round(v * w)}/{w}</b></div><div className="bar" style={{ marginTop: 6 }}><i style={{ width: v * 100 + '%' }} /></div></div>)}</div></div>}
 
@@ -1125,7 +1125,7 @@ export function AnalyticsPage() {
           {ea.rows.slice(0, 8).map(r => <div key={r.id} className="row" style={{ padding: '7px 0', borderTop: '1.5px solid var(--glass2)', flexWrap: 'nowrap' }}>
             <Txt className="grow">{r.title}</Txt><span className="dim" style={{ width: 80, textAlign: 'right' }}>{fmtMin(r.est)}</span><b style={{ width: 80, textAlign: 'right', fontWeight: 600 }}>{fmtMin(r.real)}</b>
             <span style={{ width: 62, textAlign: 'right', fontWeight: 600, color: r.real > r.est ? 'var(--red)' : 'var(--olive)' }}>{(r.real >= r.est ? '+' : '') + Math.round((r.real - r.est) / r.est * 100)}%</span></div>)}
-        </> : <p className="empty">Serve qualche attività completata che avesse una stima e su cui hai cronometrato il tempo: allora qui vedi di quanto sbagli le previsioni.</p>}</div>
+        </> : <p className="empty">Qui vedrai di quanto sbagli le previsioni. Servono un po' di attività finite, con un tempo stimato e il timer usato.</p>}</div>
 
       <div className="card"><div className="ch"><Flag size={18} /><h2>Quando ti distrai</h2>{dh.n ? <span className="r">{dh.n} annotate</span> : null}</div>
         {dh.n && dh.top ? <>
@@ -1157,7 +1157,7 @@ function ReviewBox({ mon }: { mon: string }) {
   }, [v, mon]);
   const filled = REVIEW_Q.filter(([k]) => v[k]?.trim()).length;
   return <div className="card" style={{ marginTop: 16 }}><div className="ch"><Pencil size={18} /><h2>La mia riflessione</h2><span className="r">{filled}/3</span></div>
-    <p className="dim" style={{ margin: '0 0 6px' }}>Tre righe, non di più: sono la parte che i numeri non possono scrivere. Si salvano da sole e finiscono nella nota che salvi, insieme alle statistiche.</p>
+    <p className="dim" style={{ margin: '0 0 6px' }}>Bastano tre righe, per scrivere quello che i numeri non dicono. Si salvano da sole e finiscono nella nota che salvi, insieme alle statistiche.</p>
     <div className="g3">{REVIEW_Q.map(([k, q, ph]) => <label key={k} className="f">{q}
       <textarea className="inp" rows={3} value={v[k] || ''} placeholder={ph} onChange={e => setV(p => ({ ...p, [k]: e.target.value }))} /></label>)}</div>
   </div>;
@@ -1195,7 +1195,7 @@ export function SearchModal({ onClose }: { onClose: () => void }) {
     <div className="stack" style={{ gap: 2, marginTop: 12, maxHeight: '50vh', overflow: 'auto' }}>
       {res.length ? res.map((r, i) => <button key={i} className="mi res" onClick={() => { nav.go(r.go); onClose(); }}><span style={{ minWidth: 0 }}><b>{r.t}</b>
         {r.ex ? <small className="ex"><Hi s={r.ex} q={n} /></small> : null}<small>{r.k}{r.sub ? ' · ' + r.sub : ''}</small></span></button>)
-        : <p className="empty">{n ? 'Nessun risultato per "' + q.trim() + '".' : 'Scrivi qualcosa: cerco ovunque, anche nelle note vecchie.'}</p>}
+        : <p className="empty">{n ? 'Nessun risultato per "' + q.trim() + '".' : 'Scrivi qualcosa. Cerco dappertutto, anche nelle note vecchie.'}</p>}
     </div></Modal>;
 }
 /** Quanto pesa ogni cosa sul totale della settimana: le percentuali sommano a 100. */
@@ -1214,7 +1214,7 @@ function WeeklyReview({ mon, setMon }: any) {
       <div className="card"><div className="ch"><ListChecks size={18} /><h2>Attività sul totale della settimana</h2><span className="r">100% = {fmtMin(w.sec / 60)}</span></div><Quote l={quote(w.days, 'attivita')} /></div>
       <div className="card"><div className="ch"><FocusI size={18} /><h2>Progetti sul totale della settimana</h2><span className="r">100% = {fmtMin(w.sec / 60)}</span></div><Quote l={quote(w.days, 'progetto')} /></div></div>
     <div className="g2" style={{ marginBottom: 16, alignItems: 'start' }}><Rispetto days={w.days} />
-      <div className="card"><div className="ch"><Clock size={18} /><h2>Ore a settimana per progetto</h2></div>{bu.length ? bu.map(b => <div key={b.p.id} className={'bud ' + b.stato}><span className="grow"><b>{conE(b.p)}{b.p.name}</b> {fmtMin(b.ore * 60)} <span className="dim">({b.lim})</span></span><b>{b.txt}</b></div>) : <p className="empty">Dai a un progetto un minimo o un massimo di ore a settimana: qui vedi se lo rispetti.</p>}</div></div>
+      <div className="card"><div className="ch"><Clock size={18} /><h2>Ore a settimana per progetto</h2></div>{bu.length ? bu.map(b => <div key={b.p.id} className={'bud ' + b.stato}><span className="grow"><b>{conE(b.p)}{b.p.name}</b> {fmtMin(b.ore * 60)} <span className="dim">({b.lim})</span></span><b>{b.txt}</b></div>) : <p className="empty">Dai a un progetto un minimo o un massimo di ore a settimana, e qui vedi se lo rispetti.</p>}</div></div>
     {voci.length > 0 && <div className="card" style={{ marginBottom: 16 }}><div className="ch"><ListChecks size={18} /><h2>Attività della settimana</h2><span className="r">{fmtMin(w.sec / 60)}</span></div><FattiList days={w.days} anche /></div>}
     <h3 className="gruppo">Abitudini e traguardi</h3>
     <div className="card" style={{ marginBottom: 16 }}><div className="ch"><Check size={18} /><h2>Abitudini della settimana</h2><span className="r">{fmtMin(ab.reduce((a, x) => a + x.sec, 0) / 60)}</span></div>
@@ -1274,7 +1274,7 @@ export function Campanella({ aperta, onAperta }: { aperta: boolean; onAperta: (v
     {aperta && <div className="menu tend" role="region" aria-label="Notifiche"><b className="tendt">Notifiche</b>
       {l.length ? l.map(a => { const Ic = a.ic; return <div key={a.id} className="tr1"><span className="mic"><Ic size={18} /></span><div className="grow"><b>{a.t}</b><p>{a.d}</p>
         <div className="row" style={{ gap: 6 }}><button className="btn sm" onClick={() => { onAperta(false); a.f(); }}>{a.b}</button>{a.poi && <button className="btn sm ghost" onClick={a.poi}>Più tardi</button>}</div></div></div>; })
-        : <p className="empty" style={{ margin: 0 }}>Nessuna notifica: sei in pari.</p>}
+        : <p className="empty" style={{ margin: 0 }}>Nessuna notifica, sei in pari.</p>}
       <div className="solotel" style={{ padding: 0 }}><label className="row" style={{ gap: 10, flexWrap: 'nowrap', marginTop: 8 }}><input type="checkbox" checked={suonaAvvisi()} onChange={e => { const on = e.target.checked; upd('settings', x => ({ ...x, avvSuono: on })); }} />Suono delle notifiche</label></div></div>}
     {chiudi && <ChiudiGiornata onClose={() => setChiudi(false)} />}</div>;
 }
@@ -1381,7 +1381,7 @@ export function Dashboard() {
             <div className="seg" style={{ marginLeft: 6 }}><button className={qk === 'nota' ? 'on' : ''} onClick={() => setQk('nota')}>Nota</button><button className={qk === 'distr' ? 'on' : ''} onClick={() => setQk('distr')}>Distrazione</button></div>
             <span className="r"><Vai a="notes" l="Note" /></span></div>
           <div className="row" style={{ flexWrap: 'nowrap', alignItems: 'flex-end', marginBottom: 12 }}>
-            <textarea ref={qRef} className="inp" rows={4} style={{ resize: 'none', minHeight: 96, overflow: 'hidden' }} value={qv} onChange={e => setQv(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); quick(); } }} placeholder={qk === 'nota' ? 'Scrivi un pensiero, un\'idea… Invio per salvare, Maiusc+Invio per andare a capo' : 'Cosa ti è venuto in mente? Parcheggiala e torna al lavoro (Invio per salvare)'} aria-label="Nuova nota o distrazione" />
+            <textarea ref={qRef} className="inp" rows={4} style={{ resize: 'none', minHeight: 96, overflow: 'hidden' }} value={qv} onChange={e => setQv(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); quick(); } }} placeholder={qk === 'nota' ? 'Scrivi un pensiero, un\'idea… Invio per salvare, Maiusc+Invio per andare a capo' : 'Cosa ti è venuto in mente? Scrivila e torna al lavoro (Invio per salvare)'} aria-label="Nuova nota o distrazione" />
             <button className="btn w" onClick={quick}>Salva</button></div>
           <div className="stack" style={{ gap: 8, borderTop: '1.5px solid var(--glass2)', paddingTop: 12 }}>
             <div className="row" style={{ flexWrap: 'nowrap', cursor: 'pointer', padding: '9px 13px', fontSize: 14, borderRadius: 14, background: 'var(--card2)' }} onClick={() => nav.go('notes')}><span className="dim" style={{ width: 'auto', minWidth: 100, flex: 'none', fontSize: 14, fontWeight: 600 }}>Ultima nota</span>{lastNote ? <Txt className="grow mut">{lastNote.text.trim().replace(/\s+/g, ' ')}</Txt> : <span className="dim">Nessuna nota.</span>}</div>
