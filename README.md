@@ -1,6 +1,6 @@
 # FocusLab
 
-Timer, attività, planner, abitudini e diario personale in una sola app: https://musca97.github.io/focuslab/
+Timer, attività, planner, abitudini e diario personale in una sola app: https://skilllllab.github.io/focuslab/
 
 Senza account i dati restano nel browser. Con l'account si sincronizzano già cifrati sul dispositivo: il server non ha la chiave.
 

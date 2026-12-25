@@ -77,7 +77,7 @@ export interface Settings {
   /** le pause prese da sole, col pulsante «Pausa»: quelle dopo una sessione stanno nella sessione */
   /** dove si salva: nota per Obsidian, documento di testo o foglio di calcolo */
   salvaIn?: 'obsidian' | 'testo' | 'foglio';
-  /** i riquadri della Dashboard dove li hai messi tu; assente = com'era all'inizio */ dash?: Posto[];
+  /** i riquadri della Dashboard dove li hai messi tu; assente = com'era all'inizio */ dash?: Posto[]; /** 2 = salvati con le attività già dopo il timer */ dashV?: number;
   /** il menu come l'hai fatto tu */ menu?: MenuG[];
   soste?: { d: string; ts: number; s: number }[];
   /** false = il tutorial del primo accesso è ancora da mostrare */

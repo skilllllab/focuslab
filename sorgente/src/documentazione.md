@@ -50,7 +50,7 @@ L'app esiste in due copie uguali:
 | Dove | Con che account | Dove stanno i dati |
 |---|---|---|
 | Artifact su Claude | il tuo account Claude, senza altre password | su questo dispositivo e nell'account Claude |
-| Sito `musca97.github.io/focuslab` | facoltativo, con email e password | nel browser; con l'accesso anche nel tuo account |
+| Sito `skilllllab.github.io/focuslab` | facoltativo, con email e password | nel browser; con l'accesso anche nel tuo account |
 
 Le due copie **non si scambiano i dati**. Per passare da una all'altra si usa il backup (punto 22).
 
@@ -108,12 +108,12 @@ Se il timer va e sei in un'altra pagina, in alto vedi il tempo: toccalo per torn
 | Riquadro | Cosa fa |
 |---|---|
 | Timer | Il timer con tutte le modalità e il tasto grande «Avvia». Sotto: quanto manca all'obiettivo di focus di oggi, i sette giorni della settimana (spuntati quelli in cui hai fatto qualcosa), serie, attività fatte e focus del mese. Quando raggiungi l'obiettivo, l'app festeggia |
+| Attività | «Di oggi» o «Tutte», con i filtri per stato e priorità |
 | Punteggio focus | Il punteggio di oggi, quanto cambia da ieri e le ore della settimana |
 | Prossimo traguardo | Quello a cui sei più vicino e quanto manca |
 | Prossimo | I prossimi tre blocchi del Planner, anche dei giorni dopo |
 | Abitudini | Fino a cinque abitudini di oggi, da spuntare o avviare col timer |
 | Le tre cose di oggi | Quelle scelte la sera prima. Compare solo se le hai scelte |
-| Attività | «Di oggi» o «Tutte», con i filtri per stato e priorità |
 | Scrivi al volo | Una nota o una distrazione. Invio salva, Maiusc+Invio va a capo |
 | Fatto oggi, Fatto questa settimana | Cosa hai finito, con minuti di focus e di pausa. Tocca una riga per vedere le singole sessioni |
 
@@ -715,7 +715,7 @@ Serve un computer con Chrome o Edge.
 3. Usa l'app: scrivi un'attività, compila il Tracker, avvia il timer.
 4. Guarda l'elenco: possono comparire la pagina e le icone, ma nessun invio di quello che hai scritto.
 
-Una persona esperta può anche leggere il codice, su `github.com/musca97/focuslab`, cartella `sorgente`.
+Una persona esperta può anche leggere il codice, su `github.com/skilllllab/focuslab`, cartella `sorgente`.
 
 Non c'è una certificazione di un ente esterno.
 

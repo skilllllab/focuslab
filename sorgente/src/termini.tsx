@@ -5,7 +5,7 @@ import { Modal } from './ui';
 
 /** Da compilare prima di mettere online: senza, l'informativa non vale (GDPR art. 13, par. 1, lett. a) */
 export const TITOLARE = { nome: 'Antonio Muscarà', email: 'skilllllab@gmail.com', regione: '' };
-export const CODICE = 'https://github.com/musca97/focuslab';
+export const CODICE = 'https://github.com/skilllllab/focuslab';
 export const SITO = { nome: 'SkillllLab.com', url: 'https://skilllllab.com' };
 /** cambiala quando cambia la sostanza dei testi: l'app li ripropone a tutti */
 export const VERS = '2026-12-24';

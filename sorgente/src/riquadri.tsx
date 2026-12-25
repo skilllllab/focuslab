@@ -8,12 +8,14 @@ import { toast } from './ui';
 export interface Rq { k: string; t: string; x: number; w: number; min?: number; el: React.ReactNode }
 /** nomi e posti di partenza: l'ordine è anche quello in cui si leggono sul telefono */
 export const POSTI: Omit<Rq, 'el'>[] = [
-  { k: 'timer', t: 'Timer', x: 0, w: 2, min: 2 }, { k: 'score', t: 'Punteggio focus', x: 0, w: 1 }, { k: 'badge', t: 'Prossimo traguardo', x: 0, w: 1 }, { k: 'prossimo', t: 'Prossimo', x: 1, w: 1 }, { k: 'abitudini', t: 'Abitudini', x: 1, w: 1 },
-  { k: 'tre', t: 'Le tre cose di oggi', x: 2, w: 2 }, { k: 'attivita', t: 'Attività', x: 2, w: 2, min: 2 }, { k: 'scrivi', t: 'Scrivi al volo', x: 2, w: 2 }, { k: 'oggi', t: 'Fatto oggi', x: 2, w: 2 }, { k: 'settimana', t: 'Fatto questa settimana', x: 0, w: 4 },
+  { k: 'timer', t: 'Timer', x: 0, w: 2, min: 2 }, { k: 'attivita', t: 'Attività', x: 2, w: 2, min: 2 }, { k: 'score', t: 'Punteggio focus', x: 0, w: 1 }, { k: 'badge', t: 'Prossimo traguardo', x: 0, w: 1 }, { k: 'prossimo', t: 'Prossimo', x: 1, w: 1 }, { k: 'abitudini', t: 'Abitudini', x: 1, w: 1 },
+  { k: 'tre', t: 'Le tre cose di oggi', x: 2, w: 2 }, { k: 'scrivi', t: 'Scrivi al volo', x: 2, w: 2 }, { k: 'oggi', t: 'Fatto oggi', x: 2, w: 2 }, { k: 'settimana', t: 'Fatto questa settimana', x: 0, w: 4 },
 ];
+/** ordini salvati prima che le attività passassero subito dopo il timer: si spostano una volta sola, poi vale quello che scegli tu */
+const attDopoTimer = (s: Posto[]): Posto[] => { const a = s.find(p => p.k === 'attivita'), t = s.find(p => p.k === 'timer'); if (F.settings.dashV || !a || a.off || !t || t.off) return s; const r = s.filter(p => p !== a), i = r.indexOf(t) + 1, w = Math.max(2, Math.min(a.w, 4 - t.w || 4)); return [...r.slice(0, i), { ...a, w, x: t.w > 2 ? 0 : t.x >= 2 ? 0 : 2 }, ...r.slice(i)]; };
 /** quello che hai scelto tu, più i riquadri nuovi che non c'erano ancora quando l'hai salvato */
-export const posti = (): Posto[] => { const s = (F.settings.dash || []).filter(p => POSTI.some(q => q.k === p.k)); return [...s, ...POSTI.filter(q => !s.some(p => p.k === q.k)).map(({ k, x, w }) => ({ k, x, w }))]; };
-export const salvaPosti = (d?: Posto[]) => upd('settings', s => ({ ...s, dash: d }));
+export const posti = (): Posto[] => { const s = attDopoTimer((F.settings.dash || []).filter(p => POSTI.some(q => q.k === p.k))); return [...s, ...POSTI.filter(q => !s.some(p => p.k === q.k)).map(({ k, x, w }) => ({ k, x, w }))]; };
+export const salvaPosti = (d?: Posto[]) => upd('settings', s => ({ ...s, dash: d, dashV: 2 }));
 
 const GAP = 20;
 type Box = { x: number; y: number; w: number; h: number };
