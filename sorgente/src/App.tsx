@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Timer as TimerI, NotebookPen, Settings as Gear, PanelLeftClose, PanelLeftOpen, BookMarked, Volume2, Download, Sparkles, Star, Cloud, LayoutGrid, ListChecks, CalendarDays, Target, FolderKanban, Repeat, StickyNote, BarChart3, Search, Keyboard, Award, TrendingUp, Lightbulb, Menu as MenuI, X, Plus, UserRound, Database, AppWindow, Smartphone, BellRing, GraduationCap, Wrench, Save, SlidersHorizontal, Mail, Globe } from 'lucide-react';
+import { Timer as TimerI, NotebookPen, Settings as Gear, PanelLeftClose, PanelLeftOpen, BookMarked, Volume2, Download, Sparkles, Star, Cloud, LayoutGrid, ListChecks, CalendarDays, Target, FolderKanban, Repeat, StickyNote, BarChart3, Search, Keyboard, Award, TrendingUp, Lightbulb, Menu as MenuI, X, Plus, UserRound, Database, AppWindow, Smartphone, BellRing, GraduationCap, Wrench, Save, SlidersHorizontal, Mail, Globe, Grid3x3, ChevronLeft } from 'lucide-react';
 import { vaultNome, vaultDir, memoria, cancellaQui, addDays, F, T, set, upd, useStore, sync, startSync, initDesktop, desk, events, today, ymd, mondayOf, fmtClock, fmtMin, remaining, elapsed, tStart, tPause, tReset, tFinish, stale, controllaPremi, playWin, rateSession, focusMd, weeklyMd, writeVault, withLink, withStamps, obsURI, fullAccess, weeklyDue, oraTracker, trackerInCalendario, calErr, exportBackup, doneOn, dayLabel, DIR_NUOVI, SUB, subDir, MODES, replaceAll, tPersist, tSaveLocal, Session, isPlaying, SOUNDS, uid, COLORS, CHIMES, playChime, chimeAvviso, suonaAvvisi, notify, statoNotifiche, chiediNotifiche, drawIcon, setCustom, pausaMia } from './lib';
 import { Overlays, Modal, toast, ask, H1, TemaScelta, TemaTasto, ColoriScelta, ColoriTasto } from './ui';
 import { nav, Avvisi, AvvisiPlanner, Campanella, Dashboard, SoloTimer, MiniHost, apriMini, TasksPage, ProjectsPage, PlannerPage, HabitsPage, GoalsPage, IdeasPage, NotesPage, AnalyticsPage, ShieldView, TaskEditor, SoundsPanel, SearchModal } from './focus';
@@ -349,6 +349,7 @@ export default function App() {
     <aside className="rail">
       <button className="logo" data-tip={chiuso ? 'Apri il menu' : 'Chiudi il menu'} aria-label={chiuso ? 'Apri il menu' : 'Chiudi il menu'} aria-expanded={!chiuso} onClick={apriMenu}>{icon ? <img src={icon} alt="FocusLab" width={28} height={28} style={{ borderRadius: 9, display: 'block' }} /> : <Sparkles size={22} />}<span className="apch">{chiuso ? <PanelLeftOpen size={21} /> : <PanelLeftClose size={21} />}</span></button>
       <Lato ora={mode === 'focus' ? page : mode} go={go}>
+        <a className="lv" style={tinta('dash')} aria-label="Suite Lab, tutte le app" data-che="Torna al menu con tutte le app." href="https://skilllllab.github.io/lab/"><Grid3x3 size={19} /><span>Suite Lab</span></a>
         <button className="lv" style={tinta('planner')} aria-label="Salva" data-che={CHE.salva} onClick={() => setObs(mode === 'tracker' ? 'tracker:' + tracker.cur : 'menu')}><Save size={19} /><span>Salva</span></button>
         <button className={'lv' + (mode === 'focus' && page === 'settings' ? ' on' : '')} style={tinta('settings')} aria-label="Impostazioni" data-che={CHE.settings} onClick={() => go('settings')}><Gear size={19} /><span>Impostazioni</span></button>
         <button className="lv" style={tinta('ideas')} aria-label="Personalizza" data-che={CHE.pers} onClick={() => setPers('menu')}><SlidersHorizontal size={19} /><span>Personalizza</span></button>
@@ -372,7 +373,7 @@ export default function App() {
         </div>
       </header>
       {pronto && s.settings.onboarded && !shield && !solo && <Avvisi zitto={avv} />}
-      <main className="content">
+      <main className="content"><a className="suite" href="https://skilllllab.github.io/lab/"><ChevronLeft size={18} /><b>Suite Lab</b> tutte le app</a>
         {(memoria.piena || memoria.rotta) && <div className="card row" role="alert" style={{ marginBottom: 16, borderColor: 'var(--red)' }}><p className="grow" style={{ margin: 0 }}>{memoria.piena ? 'Il browser non riesce più a salvare: la memoria è piena o bloccata. Scarica subito un backup, prima di chiudere.' : 'I dati salvati qui erano rovinati e non si aprivano. Ne ho tenuta una copia: ripristina il tuo ultimo backup, o entra nel tuo account.'}</p><button className="btn w" onClick={() => memoria.piena ? exportBackup() : go('settings')}>{memoria.piena ? 'Scarica backup' : 'Apri Impostazioni'}</button></div>}
         {mode === 'focus' ? <Page key={page} /> : mode === 'tracker' ? <TrackerPage onSave={salvaTrk} /> : <AnalyticsPage />}
       </main>
