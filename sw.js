@@ -1,6 +1,6 @@
 /* FocusLab — service worker: fa funzionare l'app anche senza rete.
    La pagina è un file unico: la teniamo in cache e la aggiorniamo quando c'è rete. */
-const CACHE = 'focuslab-v4';
+const CACHE = 'focuslab-v5';
 const SHELL = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
